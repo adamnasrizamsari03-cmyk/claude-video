@@ -25,8 +25,13 @@ Never deliver a render that runs over, and never "round" it. If he names no leng
 - **After his voice arrives**, compute: total = Σ voice + 0.4 lead + 0.6 per scene change + 2 s tail.
   If it is over the limit, in this order: (1) cut pauses longer than 0.35 s inside each clip
   (`silenceremove` / trim by transcript gaps); (2) shrink scene gaps to 0.3 s and the tail to 1 s;
-  (3) speed the voice with `atempo` up to **1.10×** (never more); (4) if still over, do not render:
-  tell him which sections to re-record shorter and by how many seconds.
+  (3) speed the voice with `atempo` up to **1.10×** (never more); (4) if still over, do not render
+  as is: cut the least important sentences out of his recording with `tools/shorten-voice.py`
+  (snaps cuts to silence, shortens pauses; keep every step heading and every ayah/hadith; drop
+  attributions, stories, examples and recap lines first; also drop any line he read twice).
+  He chose this over re-recording for the first video (Dec 2026). Then remove or retime the
+  scene beats for the cut lines and rebuild captions from a fresh transcript. Keep the full
+  recordings in `assets/voice-full/`.
 - Before delivering, read the rendered duration with ffprobe and confirm it is ≤ the limit;
   report it as "M:SS / had M:SS".
 

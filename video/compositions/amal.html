@@ -34,18 +34,18 @@
     .sky .rak { position: absolute; top: 660px; right: 210px; font-weight: 800; font-size: 54px; color: #f6e7a8; }
   </style>
   <div id="root" data-composition-id="amal" data-width="1920" data-height="1080">
-    <div id="am-head" class="clip" data-start="0" data-duration="5.4">
+    <div id="am-head" class="clip" data-start="0" data-duration="4.5">
       <div id="am-num" class="ch-num">٣</div>
       <div id="am-title" class="ch-title">المحافظة على<br /><span class="mk"><span id="am-hl" class="hl"></span>الأعمال الأساسية</span></div>
     </div>
-    <div id="am-card-w" class="clip" data-start="5.4" data-duration="7.2">
+    <div id="am-card-w" class="clip" data-start="4.5" data-duration="6.5">
       <div id="am-card" class="card">
         <div class="who">قال النبي ﷺ</div>
         <div class="q">«أحب الأعمال إلى الله <span class="mk"><span id="am-hl2" class="hl"></span>أدومها</span> وإن قلّ»</div>
         <div class="src">متفق عليه</div>
       </div>
     </div>
-    <div id="am-grid-w" class="clip" data-start="12.6" data-duration="8.9">
+    <div id="am-grid-w" class="clip" data-start="11.0" data-duration="5.9">
       <div id="am-grid" class="grid">
         <h3>كل يوم <small>قليل… لكن دائم</small></h3>
         <div class="g-row"><div class="g-lbl">الصلوات</div><div class="g-cells">
@@ -59,15 +59,14 @@
         </div></div>
       </div>
     </div>
-    <div id="am-sky-w" class="clip" data-start="21.5" data-duration="12.67">
+    <div id="am-sky-w" class="clip" data-start="16.9" data-duration="5.112">
       <div id="am-sky" class="sky">
         <div class="star" style="top:80px;left:700px"></div><div class="star" style="top:220px;left:900px"></div>
         <div class="star" style="top:420px;left:120px"></div><div class="star" style="top:600px;left:520px"></div>
         <div class="star" style="top:120px;left:1200px"></div><div class="star" style="top:760px;left:300px"></div>
         <div class="star" style="top:520px;left:840px"></div><div class="star" style="top:60px;left:1700px"></div>
         <div id="am-moon" class="moon"><i></i></div>
-        <div id="am-sura" class="sura">سورة المزّمّل</div>
-        <div id="am-sura-sub" class="sura-sub">قوة الداعية الروحية</div>
+        <div id="am-sura-sub" class="sura-sub" style="top:780px">زادٌ لا غنى عنه</div>
         <div id="am-qiyam" class="qiyam"><span class="mk"><span id="am-hl3" class="hl"></span>قيام الليل</span></div>
         <div id="am-rak" class="rak">ولو ركعتين</div>
       </div>
@@ -77,22 +76,21 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#am-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
     tl.fromTo("#am-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
-    tl.fromTo("#am-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.6);
-    tl.fromTo("#am-num", { y: 0 }, { y: -24, duration: 4.8, ease: "none" }, 0.6);
-    tl.fromTo("#am-card", { opacity: 0, y: 80, rotation: -2 }, { opacity: 1, y: 0, rotation: 1, duration: 0.6, ease: "back.out(1.6)" }, 5.5);
+    tl.fromTo("#am-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.4);
+    tl.fromTo("#am-num", { y: 0 }, { y: -24, duration: 3.9, ease: "none" }, 0.6);
+    tl.fromTo("#am-card", { opacity: 0, y: 80, rotation: -2 }, { opacity: 1, y: 0, rotation: 1, duration: 0.6, ease: "back.out(1.6)" }, 4.55);
     tl.fromTo("#am-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 8.7);
-    tl.fromTo("#am-card", { scale: 1 }, { scale: 1.04, duration: 6.4, ease: "none" }, 6.1);
-    tl.fromTo("#am-grid", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.7);
-    [[".am-f1", 13.6], [".am-f2", 15.3], [".am-f3", 18.9]].forEach(([c, t]) => {
+    tl.fromTo("#am-card", { scale: 1 }, { scale: 1.04, duration: 5.85, ease: "none" }, 5.15);
+    tl.fromTo("#am-grid", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.05);
+    [[".am-f1", 11.9], [".am-f2", 13.2], [".am-f3", 15.9]].forEach(([c, t]) => {
       tl.fromTo(c, { scale: 0 }, { scale: 1, duration: 0.22, ease: "back.out(3)", stagger: { each: 0.1, from: "start" } }, t);
     });
-    tl.fromTo("#am-sky", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 21.5);
-    tl.fromTo("#am-moon", { y: 80 }, { y: 0, duration: 12, ease: "sine.out" }, 21.5);
-    tl.fromTo("#am-sura", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 23.8);
-    tl.fromTo("#am-sura-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.6);
-    tl.fromTo("#am-qiyam", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 27.6);
-    tl.fromTo("#am-hl3", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 28.2);
-    tl.fromTo("#am-rak", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 29.0);
+    tl.fromTo("#am-sky", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.9);
+    tl.fromTo("#am-moon", { y: 80 }, { y: 0, duration: 5, ease: "sine.out" }, 16.9);
+    tl.fromTo("#am-qiyam", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 17.1);
+    tl.fromTo("#am-hl3", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 17.6);
+    tl.fromTo("#am-rak", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 18.4);
+    tl.fromTo("#am-sura-sub", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 19.1);
     window.__timelines["amal"] = tl;
   </script>
 </template>

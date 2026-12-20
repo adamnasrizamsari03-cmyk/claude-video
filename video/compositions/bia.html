@@ -33,43 +33,27 @@
     .center { width: 340px; margin-left: -170px; background: #1f5f4a; color: #fff; font-family: "Reem Kufi"; font-size: 64px; border-radius: 20px; }
   </style>
   <div id="root" data-composition-id="bia" data-width="1920" data-height="1080">
-    <div id="bi-head" class="clip" data-start="0" data-duration="6.1">
+    <div id="bi-head" class="clip" data-start="0" data-duration="5.0">
       <div id="bi-num" class="ch-num">٤</div>
       <div id="bi-title" class="ch-title"><span class="mk"><span id="bi-hl" class="hl"></span>بناء بيئة داعمة</span></div>
       <div id="bi-sub" class="ch-sub">الخطوة الرابعة</div>
     </div>
-    <div id="bi-card-w" class="clip" data-start="6.1" data-duration="9.2">
+    <div id="bi-card-w" class="clip" data-start="5.0" data-duration="4.9">
       <div id="bi-card" class="card">
         <div class="who">قال النبي ﷺ</div>
         <div class="q">«الرجل على <span class="mk"><span id="bi-hlq" class="hl"></span>دين خليله</span>»</div>
         <div class="src">رواه أبو داود والترمذي</div>
       </div>
     </div>
-    <div id="bi-map-w" class="clip" data-start="15.3" data-duration="12">
-      <div id="bi-map" class="map">
-        <svg viewBox="0 0 760 700"><path id="bi-route" class="route" pathLength="100" d="M470 560 L500 640 C380 600 280 520 250 400 C220 280 300 180 400 110" /></svg>
-        <div class="pin" style="left:400px;top:110px"></div><div class="city" style="left:430px;top:80px">المدينة</div>
-        <div class="pin" style="left:470px;top:560px"></div><div class="city" style="left:500px;top:520px">مكة</div>
-        <div id="bi-thawr" class="pin" style="left:500px;top:640px"></div><div class="city" style="left:530px;top:615px">غار ثور</div>
-        <div class="map-note">مخطط توضيحي للهجرة</div>
-      </div>
-      <div id="bi-abu" class="abu">
-        <div class="name">أبو بكر الصديق</div>
-        <div class="ra">رضي الله عنه</div>
-        <div class="role"><span class="mk"><span id="bi-hl2" class="hl"></span>الصاحب الوفيّ</span><br />في الهجرة والغار</div>
-      </div>
-    </div>
-    <div id="bi-net-w" class="clip" data-start="27.3" data-duration="18.22">
+    <div id="bi-net-w" class="clip" data-start="9.9" data-duration="9.376">
       <div id="bi-net" class="net" data-layout-allow-overlap>
         <svg viewBox="0 0 1920 1080">
           <line id="bi-l1" pathLength="100" x1="960" y1="420" x2="1460" y2="200" />
           <line id="bi-l2" pathLength="100" x1="960" y1="420" x2="460" y2="200" />
-          <line id="bi-l3" pathLength="100" x1="960" y1="420" x2="960" y2="690" />
         </svg>
         <div id="bi-c" class="node center" style="left:960px;top:360px">الداعية</div>
         <div id="bi-n1" class="node" style="left:1460px;top:130px">أصدقاء ناصحون<small>بصدق</small></div>
-        <div id="bi-n2" class="node" style="left:460px;top:130px">جماعة<small>عمل وتشاور</small></div>
-        <div id="bi-n3" class="node" style="left:960px;top:640px">الأسرة<small>لا يهملها</small></div>
+        <div id="bi-n2" class="node" style="left:460px;top:130px">الأسرة<small>لا يهملها</small></div>
       </div>
     </div>
   </div>
@@ -78,22 +62,17 @@
     tl.fromTo("#bi-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
     tl.fromTo("#bi-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
     tl.fromTo("#bi-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
-    tl.fromTo("#bi-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.6);
-    tl.fromTo("#bi-num", { y: 0 }, { y: -28, duration: 5.5, ease: "none" }, 0.6);
-    tl.fromTo("#bi-card", { opacity: 0, y: 80, rotation: 2 }, { opacity: 1, y: 0, rotation: -1, duration: 0.6, ease: "back.out(1.6)" }, 6.2);
-    tl.fromTo("#bi-hlq", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 12.7);
-    tl.fromTo("#bi-card", { scale: 1 }, { scale: 1.05, duration: 8.3, ease: "none" }, 6.8);
-    tl.fromTo("#bi-map", { opacity: 0, rotation: 0, y: 40 }, { opacity: 1, rotation: -2, y: 0, duration: 0.6, ease: "power3.out" }, 15.35);
-    tl.to("#bi-route", { strokeDashoffset: 0, duration: 3.2, ease: "power1.inOut", autoRound: false }, 22.9);
-    tl.fromTo("#bi-thawr", { scale: 1 }, { scale: 1.6, duration: 0.3, yoyo: true, repeat: 1 }, 24.3);
-    tl.fromTo("#bi-abu", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 15.7);
-    tl.fromTo("#bi-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 19.3);
-    tl.fromTo("#bi-c", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 27.5);
-    [["#bi-l1", "#bi-n1", 29.9], ["#bi-l2", "#bi-n2", 36.3], ["#bi-l3", "#bi-n3", 42.2]].forEach(([l, n, t]) => {
+    tl.fromTo("#bi-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.2);
+    tl.fromTo("#bi-num", { y: 0 }, { y: -28, duration: 4.4, ease: "none" }, 0.6);
+    tl.fromTo("#bi-card", { opacity: 0, y: 80, rotation: 2 }, { opacity: 1, y: 0, rotation: -1, duration: 0.6, ease: "back.out(1.6)" }, 5.05);
+    tl.fromTo("#bi-hlq", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 8.6);
+    tl.fromTo("#bi-card", { scale: 1 }, { scale: 1.05, duration: 4.25, ease: "none" }, 5.65);
+    tl.fromTo("#bi-c", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 10.0);
+    [["#bi-l1", "#bi-n1", 12.4], ["#bi-l2", "#bi-n2", 16.8]].forEach(([l, n, t]) => {
       tl.to(l, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", autoRound: false }, t);
       tl.fromTo(n, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.3);
     });
-    tl.fromTo("#bi-net", { scale: 1 }, { scale: 1.05, duration: 18, ease: "none" }, 27.3);
+    tl.fromTo("#bi-net", { scale: 1 }, { scale: 1.05, duration: 9.3, ease: "none" }, 9.9);
     window.__timelines["bia"] = tl;
   </script>
 </template>

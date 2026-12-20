@@ -32,19 +32,19 @@
     .early { position: absolute; top: 720px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 56px; }
   </style>
   <div id="root" data-composition-id="muhasabah" data-width="1920" data-height="1080">
-    <div id="mh-head" class="clip" data-start="0" data-duration="6.5">
+    <div id="mh-head" class="clip" data-start="0" data-duration="4.3">
       <div id="mh-num" class="ch-num">٢</div>
       <div id="mh-title" class="ch-title"><span class="mk"><span id="mh-hl" class="hl"></span>محاسبة النفس</span></div>
       <div id="mh-sub" class="ch-sub">الخطوة الثانية</div>
     </div>
-    <div id="mh-ayah-w" class="clip" data-start="6.5" data-duration="6.3">
+    <div id="mh-ayah-w" class="clip" data-start="4.3" data-duration="5.1">
       <div id="mh-ayah" class="ayah">
         <div class="who">قال الله تعالى</div>
         <div class="q">﴿وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ﴾</div>
         <div class="src">سورة الحشر: ١٨</div>
       </div>
     </div>
-    <div id="mh-check" class="clip" data-start="12.8" data-duration="19.3">
+    <div id="mh-check" class="clip" data-start="9.4" data-duration="14.46">
       <div id="mh-night" class="night">
         <div class="star" style="top:60px;left:60px"></div><div class="star" style="top:140px;left:420px"></div>
         <div class="star" style="top:330px;left:90px"></div><div class="star" style="top:380px;left:380px"></div>
@@ -59,36 +59,24 @@
         <div id="mh-r3" class="row"><div class="box"><svg viewBox="0 0 100 100"><path id="mh-t3" pathLength="100" d="M20 55 L42 78 L84 22" /></svg></div>هل جرحتُ أحدًا بأسلوبي؟</div>
       </div>
     </div>
-    <div id="mh-lens-w" class="clip" data-start="32.1" data-duration="7.52">
-      <div class="lens-scene" data-layout-allow-overlap data-layout-allow-occlusion>
-        <div id="mh-f1" class="found" style="left:1260px">الرياء</div>
-        <div id="mh-f2" class="found" style="left:660px">العُجب</div>
-        <div id="mh-lens" class="lens" data-layout-ignore></div>
-        <div id="mh-early" class="early">قبل أن يكبرا</div>
-      </div>
-    </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#mh-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
     tl.fromTo("#mh-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
     tl.fromTo("#mh-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
-    tl.fromTo("#mh-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 2.4);
-    tl.fromTo("#mh-num", { y: 0 }, { y: -30, duration: 5.9, ease: "none" }, 0.6);
-    tl.fromTo("#mh-ayah", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 6.6);
-    tl.fromTo("#mh-ayah", { y: 0 }, { y: -24, duration: 5.4, ease: "none" }, 7.3);
-    tl.fromTo("#mh-night", { opacity: 0, x: -80, rotation: 0 }, { opacity: 1, x: 0, rotation: -2, duration: 0.6, ease: "power3.out" }, 12.9);
-    tl.fromTo("#mh-moon", { y: 60 }, { y: 0, duration: 18, ease: "sine.out" }, 12.9);
-    tl.fromTo("#mh-note", { opacity: 0, x: 80, rotation: 0 }, { opacity: 1, x: 0, rotation: 1, duration: 0.6, ease: "power3.out" }, 17.6);
-    [["#mh-r1", "#mh-t1", 18.9], ["#mh-r2", "#mh-t2", 22.7], ["#mh-r3", "#mh-t3", 27.1]].forEach(([r, t, s]) => {
+    tl.fromTo("#mh-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 2.0);
+    tl.fromTo("#mh-num", { y: 0 }, { y: -30, duration: 3.7, ease: "none" }, 0.6);
+    tl.fromTo("#mh-ayah", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 4.4);
+    tl.fromTo("#mh-ayah", { y: 0 }, { y: -24, duration: 4.3, ease: "none" }, 5.1);
+    tl.fromTo("#mh-night", { opacity: 0, x: -80, rotation: 0 }, { opacity: 1, x: 0, rotation: -2, duration: 0.6, ease: "power3.out" }, 9.5);
+    tl.fromTo("#mh-moon", { y: 60 }, { y: 0, duration: 14, ease: "sine.out" }, 9.5);
+    tl.fromTo("#mh-note", { opacity: 0, x: 80, rotation: 0 }, { opacity: 1, x: 0, rotation: 1, duration: 0.6, ease: "power3.out" }, 12.3);
+    [["#mh-r1", "#mh-t1", 13.3], ["#mh-r2", "#mh-t2", 16.3], ["#mh-r3", "#mh-t3", 19.9]].forEach(([r, t, s]) => {
       tl.fromTo(r, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, s);
       tl.to(t, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out", autoRound: false }, s + 1.0);
     });
-    tl.fromTo("#mh-lens", { x: 1500, opacity: 0 }, { x: 1260, opacity: 1, duration: 0.6, ease: "power2.out" }, 32.6);
-    tl.fromTo("#mh-f1", { opacity: 0.08 }, { opacity: 1, duration: 0.25 }, 33.3);
-    tl.to("#mh-lens", { x: 660, duration: 0.7, ease: "power2.inOut" }, 34.3);
-    tl.fromTo("#mh-f2", { opacity: 0.08 }, { opacity: 1, duration: 0.25 }, 34.9);
-    tl.fromTo("#mh-early", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 35.8);
+    tl.to("#mh-note", { y: -12, duration: 2.9, ease: "sine.inOut" }, 20.9);
     window.__timelines["muhasabah"] = tl;
   </script>
 </template>
