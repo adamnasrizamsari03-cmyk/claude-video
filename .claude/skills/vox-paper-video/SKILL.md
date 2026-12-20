@@ -9,6 +9,27 @@ Made first for a da'wah presentation (`video/`). Start every new video from
 `templates/vox-paper/` and keep this format unless Adam asks otherwise.
 Talk to Adam in Malay; on-screen text and captions follow the script's language (Arabic so far).
 
+## HARD RULE: never exceed the time Adam gives
+
+The finished video must be **at or under** the length he names (e.g. "2 minit" = ≤ 2:00.0).
+Never deliver a render that runs over, and never "round" it. If he names no length, ask once.
+
+- **Budget the script, not the edit.** Adam reads Arabic at about **1.1 words/s**
+  (measured: 226 words in 198 s, Dec 2026). Word budget =
+  `(limit_s − 3 − 0.8 × sections) × 1.05`, so 2:00 with 6 sections ≈ **118 words**.
+  Count the words of the edited script (headings included) and cut until it fits before
+  showing the plan; state "± N patah perkataan ≈ M:SS" in the plan. Re-measure his rate
+  from each new set of recordings and update the number above.
+- **Recording guide** gives each section its own target seconds (proportional to its words)
+  and the total, and asks him to keep within it.
+- **After his voice arrives**, compute: total = Σ voice + 0.4 lead + 0.6 per scene change + 2 s tail.
+  If it is over the limit, in this order: (1) cut pauses longer than 0.35 s inside each clip
+  (`silenceremove` / trim by transcript gaps); (2) shrink scene gaps to 0.3 s and the tail to 1 s;
+  (3) speed the voice with `atempo` up to **1.10×** (never more); (4) if still over, do not render:
+  tell him which sections to re-record shorter and by how many seconds.
+- Before delivering, read the rendered duration with ffprobe and confirm it is ≤ the limit;
+  report it as "M:SS / had M:SS".
+
 ## Workflow (do these in order)
 
 1. **Edit the script** he pastes: tighten it for spoken delivery, keep every point,
@@ -33,7 +54,7 @@ Talk to Adam in Malay; on-screen text and captions follow the script's language 
    to the word that names it (t = word time + 0.4). No still stretch over 3 s.
 7. **Check → snapshot → render** (`npx hyperframes check`, `snapshot --at …`, `render -o renders/<name>.mp4`).
    Verify duration, 1920x1080, loudness (~-14 LUFS), audio present. Commit, push, send the MP4.
-8. Tell him the final length vs. target and offer: speed voice up to ~10%, or re-record.
+8. Report the final length against his limit (must be ≤ it; see the hard rule above).
 
 ## Look
 
