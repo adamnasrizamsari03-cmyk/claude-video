@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .ch-num { position: absolute; top: 60px; right: 140px; font-family: "Reem Kufi"; font-weight: 700; font-size: 260px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 140px; right: 400px; font-family: "Reem Kufi"; font-weight: 700; font-size: 110px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 290px; right: 410px; font-weight: 700; font-size: 38px; color: #1f5f4a; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 16px; height: 46px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .card { position: absolute; left: 260px; right: 260px; top: 300px; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); padding: 50px 70px 40px; text-align: center; }
+    .card .q { font-family: "Amiri"; font-weight: 700; font-size: 96px; line-height: 1.5; }
+    .card .src { margin-top: 10px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+    .card .who { position: absolute; top: -34px; right: 60px; background: #1f5f4a; color: #fff; font-weight: 800; font-size: 32px; padding: 6px 24px; }
+    .item { position: absolute; top: 200px; width: 420px; margin-left: -210px; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 10px 12px 0 rgba(0,0,0,0.18); text-align: center; padding: 30px 0 24px; }
+    .item svg { width: 170px; height: 170px; }
+    .item div { font-weight: 800; font-size: 50px; margin-top: 10px; }
+    .pause { position: absolute; top: 250px; left: 960px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; background: #1f5f4a; border: 6px solid #1f1b16; box-shadow: 10px 12px 0 rgba(0,0,0,0.2); }
+    .pause i { position: absolute; top: 80px; width: 44px; height: 140px; background: #fffaf0; border-radius: 8px; }
+    .pause-lbl { position: absolute; top: 600px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; }
+    .pause-lbl .hl { bottom: 12px; height: 40px; }
+    .big-q { position: absolute; top: 110px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 150px; }
+    .attr { position: absolute; top: 385px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 40px; color: #1f5f4a; }
+    .stk { position: absolute; top: 520px; width: 380px; margin-left: -190px; text-align: center; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; font-size: 60px; padding: 20px 0; }
+    .stk svg { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); overflow: visible; }
+    .stk path { fill: none; stroke: #c8553d; stroke-width: 12; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .stamp { position: absolute; top: 90px; left: 960px; width: 440px; margin-left: -220px; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 170px; color: #1f5f4a; border: 10px solid #1f5f4a; border-radius: 26px; background: #f1e9d8; padding: 0 0 26px; }
+  </style>
+  <div id="root" data-composition-id="niyyah" data-width="1920" data-height="1080">
+    <!-- beat 1: chapter card -->
+    <div id="ny-head" class="clip" data-start="0" data-duration="3.3">
+      <div id="ny-num" class="ch-num">١</div>
+      <div id="ny-title" class="ch-title"><span class="mk"><span id="ny-hl" class="hl"></span>تجديد النية</span></div>
+      <div id="ny-sub" class="ch-sub">الخطوة الأولى</div>
+    </div>
+    <!-- beat 2: hadith -->
+    <div id="ny-card-w" class="clip" data-start="3.3" data-duration="4.4">
+      <div id="ny-card" class="card">
+        <div class="who">قال رسول الله ﷺ</div>
+        <div class="q">«إنما الأعمال بالنيات»</div>
+        <div class="src">متفق عليه</div>
+      </div>
+    </div>
+    <!-- beat 3: before every programme or post, pause -->
+    <div id="ny-stop" class="clip" data-start="7.7" data-duration="9.2">
+      <div id="ny-i1" class="item" style="left:1500px">
+        <svg viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="68" rx="6" fill="none" stroke="#1f1b16" stroke-width="6" /><line x1="12" y1="38" x2="88" y2="38" stroke="#1f1b16" stroke-width="6" /><line x1="32" y1="10" x2="32" y2="28" stroke="#1f1b16" stroke-width="6" /><line x1="68" y1="10" x2="68" y2="28" stroke="#1f1b16" stroke-width="6" /><rect x="26" y="50" width="16" height="12" fill="#1f5f4a" /><rect x="58" y="66" width="16" height="12" fill="#ffd43b" /></svg>
+        <div>برنامج دعوي</div>
+      </div>
+      <div id="ny-i2" class="item" style="left:420px">
+        <svg viewBox="0 0 100 100"><rect x="26" y="6" width="48" height="88" rx="8" fill="none" stroke="#1f1b16" stroke-width="6" /><rect x="34" y="20" width="32" height="24" fill="#1f5f4a" /><line x1="34" y1="54" x2="66" y2="54" stroke="#1f1b16" stroke-width="5" /><line x1="34" y1="66" x2="58" y2="66" stroke="#1f1b16" stroke-width="5" /><circle cx="50" cy="84" r="4" fill="#1f1b16" /></svg>
+        <div>منشور دعوي</div>
+      </div>
+      <div id="ny-pause" class="pause"><i style="left:88px"></i><i style="left:168px"></i></div>
+      <div id="ny-plbl" class="pause-lbl"><span class="mk"><span id="ny-hl2" class="hl"></span>توقّف لحظة</span></div>
+    </div>
+    <!-- beat 4: for whom? -->
+    <div id="ny-why" class="clip" data-start="16.9" data-duration="14.46">
+      <div id="ny-bigq" class="big-q">لِمَن أدعو؟</div>
+      <div id="ny-attr" class="attr">الأستاذة نورول شهادة: الدعوة لله</div>
+      <div id="ny-k1" class="stk" style="left:1460px">اللقب<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ny-x1" pathLength="100" d="M4 90 L96 10" /></svg></div>
+      <div id="ny-k2" class="stk" style="left:960px">الشهرة<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ny-x2" pathLength="100" d="M4 90 L96 10" /></svg></div>
+      <div id="ny-k3" class="stk" style="left:460px">الثناء<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="ny-x3" pathLength="100" d="M4 90 L96 10" /></svg></div>
+      <div id="ny-stamp" class="stamp" data-layout-allow-occlusion data-layout-allow-overlap>لله</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ny-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#ny-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#ny-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+    tl.fromTo("#ny-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 1.4);
+    tl.fromTo("#ny-num", { y: 0 }, { y: -20, duration: 2.7, ease: "none" }, 0.6);
+    // hadith
+    tl.fromTo("#ny-card", { opacity: 0, y: 80, rotation: 2 }, { opacity: 1, y: 0, rotation: -1, duration: 0.6, ease: "back.out(1.6)" }, 3.35);
+    tl.fromTo("#ny-card", { scale: 1 }, { scale: 1.04, duration: 3.6, ease: "none" }, 3.95);
+    // programme, post, pause
+    tl.fromTo("#ny-i1", { opacity: 0, y: 60, rotation: 0 }, { opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "back.out(2)" }, 9.6);
+    tl.fromTo("#ny-i2", { opacity: 0, y: 60, rotation: 0 }, { opacity: 1, y: 0, rotation: 3, duration: 0.5, ease: "back.out(2)" }, 11.4);
+    tl.fromTo("#ny-pause", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.4)" }, 13.1);
+    tl.fromTo("#ny-plbl", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.5);
+    tl.fromTo("#ny-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 14.0);
+    tl.to(["#ny-i1", "#ny-i2"], { opacity: 0.45, duration: 0.4 }, 13.1);
+    // for whom?
+    tl.fromTo("#ny-bigq", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power3.out" }, 17.0);
+    [["#ny-k1", 18.3, -4], ["#ny-k2", 18.6, 3], ["#ny-k3", 18.9, -2]].forEach(([s, t, r]) => {
+      tl.fromTo(s, { opacity: 0, y: 60, rotation: 0 }, { opacity: 1, y: 0, rotation: r, duration: 0.45, ease: "back.out(2)" }, t);
+    });
+    tl.to("#ny-bigq", { opacity: 0, duration: 0.25 }, 22.3);
+    tl.fromTo("#ny-stamp", { opacity: 0, scale: 2.2, rotation: -12 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.35, ease: "power4.in" }, 22.4);
+    tl.fromTo("#ny-attr", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4 }, 22.9);
+    [["#ny-x1", 23.4], ["#ny-x2", 25.1], ["#ny-x3", 26.6]].forEach(([p, t]) => {
+      tl.to(p, { strokeDashoffset: 0, duration: 0.35, ease: "power2.in", autoRound: false }, t);
+    });
+    tl.to(["#ny-k1", "#ny-k2", "#ny-k3"], { opacity: 0.55, duration: 0.4 }, 27.6);
+    window.__timelines["niyyah"] = tl;
+  </script>
+</template>

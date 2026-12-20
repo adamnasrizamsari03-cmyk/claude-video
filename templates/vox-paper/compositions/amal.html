@@ -1,0 +1,98 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .ch-num { position: absolute; top: 60px; right: 140px; font-family: "Reem Kufi"; font-weight: 700; font-size: 260px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 150px; right: 400px; font-family: "Reem Kufi"; font-weight: 700; font-size: 92px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 290px; right: 410px; font-weight: 700; font-size: 38px; color: #1f5f4a; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .card { position: absolute; left: 220px; right: 220px; top: 300px; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); padding: 50px 60px 40px; text-align: center; }
+    .card .q { font-family: "Amiri"; font-weight: 700; font-size: 84px; line-height: 1.5; }
+    .card .src { margin-top: 10px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+    .card .who { position: absolute; top: -34px; right: 60px; background: #1f5f4a; color: #fff; font-weight: 800; font-size: 32px; padding: 6px 24px; }
+    .q .mk .hl { bottom: 26px; height: 44px; }
+    .grid { position: absolute; top: 120px; left: 200px; right: 200px; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); padding: 40px 60px; }
+    .grid h3 { font-family: "Reem Kufi"; font-weight: 700; font-size: 56px; margin-bottom: 20px; }
+    .grid h3 small { font-family: "Cairo"; font-size: 34px; color: #1f5f4a; margin-right: 20px; }
+    .g-row { display: flex; align-items: center; height: 130px; border-top: 3px dashed #c9bfa8; }
+    .g-lbl { width: 360px; font-weight: 800; font-size: 50px; flex: none; }
+    .g-cells { display: flex; gap: 26px; }
+    .cell { width: 92px; height: 92px; border: 4px solid #1f1b16; border-radius: 50%; position: relative; }
+    .fill { position: absolute; inset: 10px; border-radius: 50%; background: #1f5f4a; }
+    .sky { position: absolute; inset: 0; background: linear-gradient(#141f33, #2a3d5c); }
+    .sky .star { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #f6e7a8; }
+    .sky .moon { position: absolute; top: 110px; left: 220px; width: 240px; height: 240px; border-radius: 50%; background: #f6e7a8; box-shadow: 0 0 80px rgba(246,231,168,0.5); overflow: hidden; }
+    .sky .moon i { position: absolute; top: -40px; left: -70px; width: 240px; height: 240px; border-radius: 50%; background: #1a2740; }
+    .sky .sura { position: absolute; top: 150px; right: 200px; font-family: "Amiri"; font-weight: 700; font-size: 130px; color: #f6e7a8; }
+    .sky .sura-sub { position: absolute; top: 360px; right: 210px; font-weight: 700; font-size: 42px; color: #d9e2ef; }
+    .sky .qiyam { position: absolute; top: 500px; right: 200px; font-family: "Reem Kufi"; font-weight: 700; font-size: 100px; color: #fff; }
+    .sky .qiyam .hl { background: #c9a227; opacity: 0.85; bottom: 10px; }
+    .sky .rak { position: absolute; top: 660px; right: 210px; font-weight: 800; font-size: 54px; color: #f6e7a8; }
+  </style>
+  <div id="root" data-composition-id="amal" data-width="1920" data-height="1080">
+    <div id="am-head" class="clip" data-start="0" data-duration="5.4">
+      <div id="am-num" class="ch-num">٣</div>
+      <div id="am-title" class="ch-title">المحافظة على<br /><span class="mk"><span id="am-hl" class="hl"></span>الأعمال الأساسية</span></div>
+    </div>
+    <div id="am-card-w" class="clip" data-start="5.4" data-duration="7.2">
+      <div id="am-card" class="card">
+        <div class="who">قال النبي ﷺ</div>
+        <div class="q">«أحب الأعمال إلى الله <span class="mk"><span id="am-hl2" class="hl"></span>أدومها</span> وإن قلّ»</div>
+        <div class="src">متفق عليه</div>
+      </div>
+    </div>
+    <div id="am-grid-w" class="clip" data-start="12.6" data-duration="8.9">
+      <div id="am-grid" class="grid">
+        <h3>كل يوم <small>قليل… لكن دائم</small></h3>
+        <div class="g-row"><div class="g-lbl">الصلوات</div><div class="g-cells">
+          <div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div><div class="cell"><div class="fill am-f1"></div></div>
+        </div></div>
+        <div class="g-row"><div class="g-lbl">ورد القرآن</div><div class="g-cells">
+          <div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div><div class="cell"><div class="fill am-f2"></div></div>
+        </div></div>
+        <div class="g-row"><div class="g-lbl">الأذكار</div><div class="g-cells">
+          <div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div><div class="cell"><div class="fill am-f3"></div></div>
+        </div></div>
+      </div>
+    </div>
+    <div id="am-sky-w" class="clip" data-start="21.5" data-duration="12.67">
+      <div id="am-sky" class="sky">
+        <div class="star" style="top:80px;left:700px"></div><div class="star" style="top:220px;left:900px"></div>
+        <div class="star" style="top:420px;left:120px"></div><div class="star" style="top:600px;left:520px"></div>
+        <div class="star" style="top:120px;left:1200px"></div><div class="star" style="top:760px;left:300px"></div>
+        <div class="star" style="top:520px;left:840px"></div><div class="star" style="top:60px;left:1700px"></div>
+        <div id="am-moon" class="moon"><i></i></div>
+        <div id="am-sura" class="sura">سورة المزّمّل</div>
+        <div id="am-sura-sub" class="sura-sub">قوة الداعية الروحية</div>
+        <div id="am-qiyam" class="qiyam"><span class="mk"><span id="am-hl3" class="hl"></span>قيام الليل</span></div>
+        <div id="am-rak" class="rak">ولو ركعتين</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#am-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#am-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#am-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 3.6);
+    tl.fromTo("#am-num", { y: 0 }, { y: -24, duration: 4.8, ease: "none" }, 0.6);
+    tl.fromTo("#am-card", { opacity: 0, y: 80, rotation: -2 }, { opacity: 1, y: 0, rotation: 1, duration: 0.6, ease: "back.out(1.6)" }, 5.5);
+    tl.fromTo("#am-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 8.7);
+    tl.fromTo("#am-card", { scale: 1 }, { scale: 1.04, duration: 6.4, ease: "none" }, 6.1);
+    tl.fromTo("#am-grid", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 12.7);
+    [[".am-f1", 13.6], [".am-f2", 15.3], [".am-f3", 18.9]].forEach(([c, t]) => {
+      tl.fromTo(c, { scale: 0 }, { scale: 1, duration: 0.22, ease: "back.out(3)", stagger: { each: 0.1, from: "start" } }, t);
+    });
+    tl.fromTo("#am-sky", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 21.5);
+    tl.fromTo("#am-moon", { y: 80 }, { y: 0, duration: 12, ease: "sine.out" }, 21.5);
+    tl.fromTo("#am-sura", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 23.8);
+    tl.fromTo("#am-sura-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.6);
+    tl.fromTo("#am-qiyam", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 27.6);
+    tl.fromTo("#am-hl3", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 28.2);
+    tl.fromTo("#am-rak", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 29.0);
+    window.__timelines["amal"] = tl;
+  </script>
+</template>
