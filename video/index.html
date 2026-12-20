@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f1e9d8;
+        --ink: #1f1b16;
+        --hi: #ffd43b;
+        --green: #1f5f4a;
+        --red: #c8553d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden; background: var(--paper);
+      }
+      #paper {
+        position: absolute; inset: 0; z-index: 0;
+        background:
+          radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.55), rgba(0,0,0,0) 60%),
+          radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,40,10,0.28) 100%),
+          var(--paper);
+      }
+      #paper svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; mix-blend-mode: multiply; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.18; mix-blend-mode: multiply; }
+      #grain svg { width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="120" data-width="1920" data-height="1080">
+      <div id="paper" data-layout-ignore>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <filter id="fib"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="4" seed="7" /><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.35 0" /></filter>
+          <rect width="1920" height="1080" filter="url(#fib)" />
+        </svg>
+      </div>
+
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-track-kind="graphics"
+        data-start="0" data-duration="11" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="niyyah" data-composition-id="niyyah" data-composition-src="compositions/niyyah.html" data-track-kind="graphics"
+        data-start="11" data-duration="20" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="muhasabah" data-composition-id="muhasabah" data-composition-src="compositions/muhasabah.html" data-track-kind="graphics"
+        data-start="31" data-duration="20" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="amal" data-composition-id="amal" data-composition-src="compositions/amal.html" data-track-kind="graphics"
+        data-start="51" data-duration="22" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="bia" data-composition-id="bia" data-composition-src="compositions/bia.html" data-track-kind="graphics"
+        data-start="73" data-duration="21" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-track-kind="graphics"
+        data-start="94" data-duration="26" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions"
+        data-start="0" data-duration="120" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <audio id="bgm" class="clip" src="assets/bgm/bgm.mp3" data-start="0" data-duration="120" data-track-index="10" data-volume="0.5"></audio>
+      <audio id="sfx-cut1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.97" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-cut2" class="clip" src="assets/sfx/whoosh.mp3" data-start="30.97" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-cut3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="50.97" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-cut4" class="clip" src="assets/sfx/whoosh.mp3" data-start="72.97" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-cut5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="93.97" data-duration="0.57" data-track-index="11" data-volume="0.35"></audio>
+      <audio id="sfx-stamp" class="clip" src="assets/sfx/pop.mp3" data-start="27.12" data-duration="0.72" data-track-index="11" data-volume="0.45"></audio>
+      <audio id="sfx-heart" class="clip" src="assets/sfx/pop.mp3" data-start="101.62" data-duration="0.72" data-track-index="11" data-volume="0.45"></audio>
+      <!-- VOICEOVER: Adam's recording goes here, e.g. <audio id="voice" class="clip" src="assets/voice/adam.mp3" data-start="0" data-track-index="9" data-volume="1"></audio> -->
+
+      <div id="grain" data-layout-ignore>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+          <filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect width="960" height="540" filter="url(#gn)" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .ch-num { position: absolute; top: 60px; right: 140px; font-family: "Reem Kufi"; font-weight: 700; font-size: 260px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 140px; right: 400px; font-family: "Reem Kufi"; font-weight: 700; font-size: 110px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 290px; right: 410px; font-weight: 700; font-size: 38px; color: #1f5f4a; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 16px; height: 46px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .card { position: absolute; left: 260px; right: 260px; top: 300px; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); padding: 50px 70px 40px; text-align: center; }
+    .card .q { font-family: "Amiri"; font-weight: 700; font-size: 96px; line-height: 1.5; }
+    .card .src { margin-top: 10px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+    .card .who { position: absolute; top: -34px; right: 60px; background: #1f5f4a; color: #fff; font-weight: 800; font-size: 32px; padding: 6px 24px; }
+    .map { position: absolute; top: 70px; left: 180px; width: 760px; height: 700px; background: #e8d6ad; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.2); }
+    .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map .route { fill: none; stroke: #c8553d; stroke-width: 7; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .city { position: absolute; font-weight: 800; font-size: 40px; }
+    .pin { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #1f1b16; border: 5px solid #fffaf0; margin: -15px 0 0 -15px; }
+    .map-note { position: absolute; bottom: 14px; left: 20px; font-weight: 700; font-size: 28px; color: #6b5a3a; }
+    .abu { position: absolute; top: 230px; right: 150px; width: 780px; }
+    .abu .name { font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.3; }
+    .abu .ra { font-weight: 700; font-size: 36px; color: #1f5f4a; }
+    .abu .role { margin-top: 30px; font-weight: 800; font-size: 58px; }
+    .net { position: absolute; inset: 0; }
+    .net svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .net line { stroke: #1f1b16; stroke-width: 5; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .node { position: absolute; width: 440px; margin-left: -220px; text-align: center; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); padding: 18px 10px; font-weight: 800; font-size: 50px; }
+    .node small { display: block; font-size: 32px; color: #1f5f4a; font-weight: 700; }
+    .center { width: 340px; margin-left: -170px; background: #1f5f4a; color: #fff; font-family: "Reem Kufi"; font-size: 64px; border-radius: 20px; }
+  </style>
+  <div id="root" data-composition-id="bia" data-width="1920" data-height="1080">
+    <div id="bi-head" class="clip" data-start="0" data-duration="4.2">
+      <div id="bi-num" class="ch-num">٤</div>
+      <div id="bi-title" class="ch-title"><span class="mk"><span id="bi-hl" class="hl"></span>بناء بيئة داعمة</span></div>
+      <div id="bi-sub" class="ch-sub">الخطوة الرابعة</div>
+    </div>
+    <div id="bi-card-w" class="clip" data-start="4.2" data-duration="4.8">
+      <div id="bi-card" class="card">
+        <div class="who">قال النبي ﷺ</div>
+        <div class="q">«الرجل على دين خليله»</div>
+        <div class="src">رواه أبو داود والترمذي</div>
+      </div>
+    </div>
+    <div id="bi-map-w" class="clip" data-start="9" data-duration="5.6">
+      <div id="bi-map" class="map">
+        <svg viewBox="0 0 760 700"><path id="bi-route" class="route" pathLength="100" d="M470 560 L500 640 C380 600 280 520 250 400 C220 280 300 180 400 110" /></svg>
+        <div class="pin" style="left:400px;top:110px"></div><div class="city" style="left:430px;top:80px">المدينة</div>
+        <div class="pin" style="left:470px;top:560px"></div><div class="city" style="left:500px;top:520px">مكة</div>
+        <div id="bi-thawr" class="pin" style="left:500px;top:640px"></div><div class="city" style="left:530px;top:615px">غار ثور</div>
+        <div class="map-note">مخطط توضيحي للهجرة</div>
+      </div>
+      <div id="bi-abu" class="abu">
+        <div class="name">أبو بكر الصديق</div>
+        <div class="ra">رضي الله عنه</div>
+        <div class="role"><span class="mk"><span id="bi-hl2" class="hl"></span>الصاحب الوفيّ</span><br />في الهجرة والغار</div>
+      </div>
+    </div>
+    <div id="bi-net-w" class="clip" data-start="14.6" data-duration="6.4">
+      <div class="net" data-layout-allow-overlap>
+        <svg viewBox="0 0 1920 1080">
+          <line id="bi-l1" pathLength="100" x1="960" y1="420" x2="1460" y2="200" />
+          <line id="bi-l2" pathLength="100" x1="960" y1="420" x2="460" y2="200" />
+          <line id="bi-l3" pathLength="100" x1="960" y1="420" x2="960" y2="690" />
+        </svg>
+        <div id="bi-c" class="node center" style="left:960px;top:360px">الداعية</div>
+        <div id="bi-n1" class="node" style="left:1460px;top:130px">أصدقاء ناصحون<small>بصدق</small></div>
+        <div id="bi-n2" class="node" style="left:460px;top:130px">جماعة<small>عمل وتشاور</small></div>
+        <div id="bi-n3" class="node" style="left:960px;top:640px">الأسرة<small>لا يهملها</small></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bi-num", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+    tl.fromTo("#bi-title", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 0.3);
+    tl.fromTo("#bi-sub", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.7);
+    tl.fromTo("#bi-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 1.1);
+    tl.fromTo("#bi-num", { y: 0 }, { y: -20, duration: 3.6, ease: "none" }, 0.6);
+    tl.fromTo("#bi-card", { opacity: 0, y: 80, rotation: 2 }, { opacity: 1, y: 0, rotation: -1, duration: 0.6, ease: "back.out(1.6)" }, 4.3);
+    tl.fromTo("#bi-card", { scale: 1 }, { scale: 1.05, duration: 4.0, ease: "none" }, 4.9);
+    tl.fromTo("#bi-map", { opacity: 0, rotation: 0, y: 40 }, { opacity: 1, rotation: -2, y: 0, duration: 0.6, ease: "power3.out" }, 9.1);
+    tl.to("#bi-route", { strokeDashoffset: 0, duration: 3.2, ease: "power1.inOut", autoRound: false }, 9.6);
+    tl.fromTo("#bi-thawr", { scale: 1 }, { scale: 1.6, duration: 0.3, yoyo: true, repeat: 1 }, 10.1);
+    tl.fromTo("#bi-abu", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 9.8);
+    tl.fromTo("#bi-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 11.0);
+    tl.fromTo("#bi-c", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 14.7);
+    [["#bi-l1", "#bi-n1", 15.4], ["#bi-l2", "#bi-n2", 17.0], ["#bi-l3", "#bi-n3", 18.6]].forEach(([l, n, t]) => {
+      tl.to(l, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", autoRound: false }, t);
+      tl.fromTo(n, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t + 0.3);
+    });
+    window.__timelines["bia"] = tl;
+  </script>
+</template>
