@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f1e9d8;
+        --ink: #1f1b16;
+        --hi: #ffd43b;
+        --green: #1f5f4a;
+        --red: #c8553d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px; overflow: hidden; background: var(--paper);
+      }
+      #paper {
+        position: absolute; inset: 0; z-index: 0;
+        background:
+          radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.55), rgba(0,0,0,0) 60%),
+          radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,40,10,0.28) 100%),
+          var(--paper);
+      }
+      #paper svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; mix-blend-mode: multiply; }
+      #grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: 0.18; mix-blend-mode: multiply; }
+      #grain svg { width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="91.9" data-width="1920" data-height="1080">
+      <div id="paper" data-layout-ignore>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <filter id="fib"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="4" seed="7" /><feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.35 0" /></filter>
+          <rect width="1920" height="1080" filter="url(#fib)" />
+        </svg>
+      </div>
+
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-track-kind="graphics"
+        data-start="0" data-duration="10.3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="thalith" data-composition-id="thalith" data-composition-src="compositions/thalith.html" data-track-kind="graphics"
+        data-start="10.3" data-duration="18.9" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="rabi" data-composition-id="rabi" data-composition-src="compositions/rabi.html" data-track-kind="graphics"
+        data-start="29.2" data-duration="20.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="daam" data-composition-id="daam" data-composition-src="compositions/daam.html" data-track-kind="graphics"
+        data-start="49.3" data-duration="10.7" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="ansar" data-composition-id="ansar" data-composition-src="compositions/ansar.html" data-track-kind="graphics"
+        data-start="60.0" data-duration="16.3" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="khitam" data-composition-id="khitam" data-composition-src="compositions/khitam.html" data-track-kind="graphics"
+        data-start="76.3" data-duration="9.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="akhir" data-composition-id="akhir" data-composition-src="compositions/akhir.html" data-track-kind="graphics"
+        data-start="85.9" data-duration="6.0" data-track-index="1" data-width="1920" data-height="1080"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions"
+        data-start="0" data-duration="91.9" data-track-index="2" data-width="1920" data-height="1080"></div>
+
+      <audio id="voice" class="clip" src="assets/voice/ahli2.mp3" data-start="0.3" data-duration="90.072" data-track-index="9" data-volume="1"></audio>
+      <audio id="bgm" class="clip" src="assets/bgm/bgm.mp3" data-start="0" data-duration="91.9" data-track-index="10" data-volume="0.2" data-fade-out="2"></audio>
+      <audio id="sfx-cut1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.27" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-cut2" class="clip" src="assets/sfx/whoosh.mp3" data-start="29.17" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-cut3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="49.27" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-cut4" class="clip" src="assets/sfx/whoosh.mp3" data-start="59.97" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-cut5" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="76.27" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-cut6" class="clip" src="assets/sfx/whoosh.mp3" data-start="85.87" data-duration="0.57" data-track-index="11" data-volume="0.3"></audio>
+      <audio id="sfx-heart" class="clip" src="assets/sfx/pop.mp3" data-start="64.75" data-duration="0.72" data-track-index="11" data-volume="0.4"></audio>
+
+      <div id="grain" data-layout-ignore>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" preserveAspectRatio="none">
+          <filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" /><feColorMatrix type="saturate" values="0" /></filter>
+          <rect width="960" height="540" filter="url(#gn)" />
+        </svg>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

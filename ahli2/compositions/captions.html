@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; }
+    .cap { position: absolute; left: 192px; right: 192px; bottom: 64px; text-align: center; }
+    .cap-t { display: inline-block; max-width: 1536px; font-family: "Cairo"; font-weight: 800; font-size: 44px; line-height: 1.45; color: #fffaf0; background: rgba(31,27,22,0.86); padding: 6px 30px 10px; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-01" class="cap clip" data-start="0.3" data-duration="1"><span id="cap-01-t" class="cap-t">بسم الله الرحمن الرحيم</span></div>
+    <div id="cap-02" class="cap clip" data-start="1.35" data-duration="2.35"><span id="cap-02-t" class="cap-t">السلام عليكم ورحمة الله وبركاته</span></div>
+    <div id="cap-03" class="cap clip" data-start="3.75" data-duration="6.55"><span id="cap-03-t" class="cap-t">اليوم سأتحدث عن سلسلة مراحل مهمة</span></div>
+    <div id="cap-04" class="cap clip" data-start="10.35" data-duration="7.75"><span id="cap-04-t" class="cap-t">المرحلة الثالثة هي بناء بيئة صالحة للتائبين</span></div>
+    <div id="cap-05" class="cap clip" data-start="18.15" data-duration="5.85"><span id="cap-05-t" class="cap-t">حتى يجد الشباب أصدقاء صالحين</span></div>
+    <div id="cap-06" class="cap clip" data-start="24.05" data-duration="5.15"><span id="cap-06-t" class="cap-t">يساعدونهم على فعل الخير</span></div>
+    <div id="cap-07" class="cap clip" data-start="29.25" data-duration="11.05"><span id="cap-07-t" class="cap-t">المرحلة الرابعة: معززات الثبات ومقويات الإيمان</span></div>
+    <div id="cap-08" class="cap clip" data-start="40.35" data-duration="4.45"><span id="cap-08-t" class="cap-t">يجب على الشباب المحافظة على الصلاة</span></div>
+    <div id="cap-09" class="cap clip" data-start="44.85" data-duration="4.45"><span id="cap-09-t" class="cap-t">وكذا تلاوة القرآن</span></div>
+    <div id="cap-10" class="cap clip" data-start="49.35" data-duration="7.25"><span id="cap-10-t" class="cap-t">إن الثبات والدعم الاجتماعي</span></div>
+    <div id="cap-11" class="cap clip" data-start="56.65" data-duration="3.35"><span id="cap-11-t" class="cap-t">مهمّان في حياة الشباب</span></div>
+    <div id="cap-12" class="cap clip" data-start="60.05" data-duration="6.25"><span id="cap-12-t" class="cap-t">وقد ساعد الأنصار المهاجرين في المدينة</span></div>
+    <div id="cap-13" class="cap clip" data-start="66.35" data-duration="5.65"><span id="cap-13-t" class="cap-t">ونتعلم من ذلك أهمية المساعدة</span></div>
+    <div id="cap-14" class="cap clip" data-start="72.05" data-duration="4.25"><span id="cap-14-t" class="cap-t">والمحبة والصداقات الصالحة</span></div>
+    <div id="cap-15" class="cap clip" data-start="76.35" data-duration="4.95"><span id="cap-15-t" class="cap-t">وفي الختام نتعلم أن التغيير</span></div>
+    <div id="cap-16" class="cap clip" data-start="81.35" data-duration="4.45"><span id="cap-16-t" class="cap-t">يحتاج إلى صبر ودعم</span></div>
+    <div id="cap-17" class="cap clip" data-start="85.85" data-duration="1.95"><span id="cap-17-t" class="cap-t">شكرًا لكم</span></div>
+    <div id="cap-18" class="cap clip" data-start="87.85" data-duration="2.52"><span id="cap-18-t" class="cap-t">والسلام عليكم ورحمة الله وبركاته</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap-01-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 0.3);
+    tl.fromTo("#cap-02-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 1.35);
+    tl.fromTo("#cap-03-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 3.75);
+    tl.fromTo("#cap-04-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 10.35);
+    tl.fromTo("#cap-05-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 18.15);
+    tl.fromTo("#cap-06-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 24.05);
+    tl.fromTo("#cap-07-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 29.25);
+    tl.fromTo("#cap-08-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 40.35);
+    tl.fromTo("#cap-09-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 44.85);
+    tl.fromTo("#cap-10-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 49.35);
+    tl.fromTo("#cap-11-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 56.65);
+    tl.fromTo("#cap-12-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 60.05);
+    tl.fromTo("#cap-13-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 66.35);
+    tl.fromTo("#cap-14-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 72.05);
+    tl.fromTo("#cap-15-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 76.35);
+    tl.fromTo("#cap-16-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 81.35);
+    tl.fromTo("#cap-17-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 85.85);
+    tl.fromTo("#cap-18-t", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, 87.85);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

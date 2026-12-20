@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .ico { position: absolute; top: 390px; width: 300px; margin-left: -150px; text-align: center; }
+    .ico svg { width: 260px; height: 260px; }
+    .ico div { font-family: "Reem Kufi"; font-weight: 700; font-size: 64px; }
+    .note { position: absolute; left: 330px; right: 330px; top: 380px; padding: 40px 70px; }
+    .note h3 { font-family: "Reem Kufi"; font-weight: 700; font-size: 58px; margin-bottom: 18px; }
+    .row { display: flex; align-items: center; gap: 30px; height: 130px; border-top: 3px dashed #c9bfa8; font-weight: 800; font-size: 56px; }
+    .box { width: 84px; height: 84px; border: 5px solid #1f1b16; flex: none; position: relative; }
+    .box svg { position: absolute; inset: -8px; width: 100px; height: 100px; overflow: visible; }
+    .box path { fill: none; stroke: #1f5f4a; stroke-width: 12; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+
+  </style>
+  <div id="root" data-composition-id="rabi" data-width="1920" data-height="1080">
+    <div id="rabi-w" class="wrap clip" data-start="0" data-duration="20.1">
+
+      <div id="rb-num" class="ch-num">٤</div>
+      <div id="rb-title" class="ch-title"><span class="mk"><span id="rb-hl" class="hl"></span>معززات الثبات</span></div>
+      <div id="rb-sub" class="ch-sub">المرحلة الرابعة · ومقويات الإيمان</div>
+      <div id="rb-sh" class="ico" style="left:1220px"><svg viewBox="0 0 100 110"><path d="M50 4 L92 20 L92 52 C92 80 72 98 50 106 C28 98 8 80 8 52 L8 20 Z" fill="#1f5f4a" stroke="#1f1b16" stroke-width="5" /><path d="M30 56 L45 71 L72 40" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round" /></svg><div>الثبات</div></div>
+      <div id="rb-ht" class="ico" style="left:700px"><svg viewBox="0 0 100 90"><path d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" fill="#c8553d" stroke="#1f1b16" stroke-width="4" /></svg><div>الإيمان</div></div>
+      <div id="rb-note" class="card note">
+        <h3>يجب على الشباب:</h3>
+        <div id="rb-r1" class="row"><div class="box"><svg viewBox="0 0 100 100"><path id="rb-t1" pathLength="100" d="M20 55 L42 78 L84 22" /></svg></div>المحافظة على الصلاة</div>
+        <div id="rb-r2" class="row"><div class="box"><svg viewBox="0 0 100 100"><path id="rb-t2" pathLength="100" d="M20 55 L42 78 L84 22" /></svg></div>تلاوة القرآن</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rb-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#rb-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#rb-sub", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
+    tl.to("#rb-num", { y: 12, duration: 3, ease: "sine.inOut" }, 0.9);
+    tl.fromTo("#rb-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 4.3);
+    tl.to("#rb-title", { y: -8, duration: 6, ease: "sine.inOut" }, 4.9);
+    tl.fromTo("#rb-sh", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 4.5);
+    tl.fromTo("#rb-ht", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.45, ease: "back.out(2)" }, 7.9);
+    tl.to("#rb-ht svg", { scale: 1.08, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, 9.9);
+    tl.to("#rb-sh", { y: -12, duration: 2.6, ease: "sine.inOut" }, 5.1);
+    tl.to(["#rb-sh", "#rb-ht"], { opacity: 0, duration: 0.35 }, 10.8);
+    tl.fromTo("#rb-note", { opacity: 0, y: 60, rotation: 0 }, { opacity: 1, y: 0, rotation: -1, duration: 0.6, ease: "back.out(1.6)" }, 11.2);
+    tl.fromTo("#rb-r1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 12.6);
+    tl.to("#rb-t1", { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut", autoRound: false }, 15.1);
+    tl.fromTo("#rb-r2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.7);
+    tl.to("#rb-t2", { strokeDashoffset: 0, duration: 0.35, ease: "power2.inOut", autoRound: false }, 17.9);
+    tl.to("#rb-note", { y: -12, duration: 2.0, ease: "sine.inOut" }, 18.1);
+
+    window.__timelines["rabi"] = tl;
+  </script>
+</template>

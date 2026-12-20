@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+.ln { fill: none; stroke: #1f1b16; stroke-width: 5; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+
+    .head { position: absolute; top: 70px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 72px; }
+    .grp { top: 210px; width: 460px; margin-left: -230px; padding: 30px 0; font-family: "Reem Kufi"; font-size: 66px; }
+    .grp small { display: block; font-family: "Cairo"; font-size: 34px; color: #1f5f4a; }
+    .heart { position: absolute; left: 900px; top: 230px; width: 120px; height: 110px; }
+    .heart svg { width: 100%; height: 100%; overflow: visible; }
+    .city { position: absolute; top: 410px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 44px; color: #1f5f4a; }
+    .les { position: absolute; top: 540px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 46px; }
+    .w { top: 640px; width: 460px; margin-left: -230px; padding: 22px 0; font-family: "Reem Kufi"; font-size: 58px; }
+
+  </style>
+  <div id="root" data-composition-id="ansar" data-width="1920" data-height="1080">
+    <div id="ansar-w" class="wrap clip" data-start="0" data-duration="16.3">
+
+      <div id="an-head" class="head">من سيرة الهجرة</div>
+      <div id="an-g1" class="stk grp" style="left:1440px">الأنصار<small>أهل المدينة</small></div>
+      <div id="an-g2" class="stk grp" style="left:480px">المهاجرون<small>من مكة</small></div>
+      <div id="an-heart" class="heart"><svg viewBox="0 0 100 90"><path d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" fill="#c8553d" stroke="#1f1b16" stroke-width="3" /></svg></div>
+      <div id="an-city" class="city">في المدينة</div>
+      <div id="an-les" class="les">نتعلم من ذلك أهمية:</div>
+      <div id="an-w1" class="stk w" style="left:1440px">المساعدة</div>
+      <div id="an-w2" class="stk w" style="left:960px">المحبة</div>
+      <div id="an-w3" class="stk w" style="left:480px">الصداقات الصالحة</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#an-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.to("#an-head", { y: -10, duration: 2.6, ease: "sine.inOut" }, 0.8);
+    tl.fromTo("#an-g1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 3.2);
+    tl.fromTo("#an-g2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(2)" }, 4.0);
+    tl.fromTo("#an-heart", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 4.6);
+    tl.to("#an-heart svg", { scale: 1.15, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "50% 50%" }, 5.2);
+    tl.fromTo("#an-city", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.2);
+    tl.fromTo("#an-les", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.5);
+    tl.fromTo("#an-w1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 11.0);
+    tl.fromTo("#an-w2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 1, duration: 0.45, ease: "back.out(2)" }, 12.3);
+    tl.fromTo("#an-w3", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -1, duration: 0.45, ease: "back.out(2)" }, 14.5);
+    tl.to(["#an-g1", "#an-g2"], { y: -10, duration: 4, ease: "sine.inOut" }, 7.2);
+
+    window.__timelines["ansar"] = tl;
+  </script>
+</template>

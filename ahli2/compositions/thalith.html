@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .node { position: absolute; width: 360px; margin-left: -180px; padding: 22px 0; font-size: 48px; }
+    .node.c { background: #1f5f4a; color: #fff; font-family: "Reem Kufi"; font-size: 60px; }
+.ln { fill: none; stroke: #1f1b16; stroke-width: 5; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+
+    .lbl { position: absolute; top: 820px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 50px; }
+    .lbl .hl { bottom: 8px; height: 34px; }
+    .tb { top: 320px; right: 336px; padding: 10px 26px; font-size: 40px; }
+    .net { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  </style>
+  <div id="root" data-composition-id="thalith" data-width="1920" data-height="1080">
+    <div id="thalith-w" class="wrap clip" data-start="0" data-duration="18.9">
+
+      <div id="th-num" class="ch-num">٣</div>
+      <div id="th-title" class="ch-title"><span class="mk"><span id="th-hl" class="hl"></span>بناء بيئة صالحة</span></div>
+      <div id="th-sub" class="ch-sub">المرحلة الثالثة</div>
+      <div id="th-tb" class="stk tb">للتائبين</div>
+      <svg class="net" viewBox="0 0 1920 1080">
+        <line id="th-l1" class="ln" pathLength="100" x1="960" y1="640" x2="1440" y2="560" />
+        <line id="th-l2" class="ln" pathLength="100" x1="960" y1="640" x2="480" y2="560" />
+      </svg>
+      <div id="th-c" class="stk node c" style="left:960px;top:590px">الشاب</div>
+      <div id="th-f1" class="stk node" style="left:1440px;top:500px">صديق صالح</div>
+      <div id="th-f2" class="stk node" style="left:480px;top:500px">صديق صالح</div>
+      <div id="th-lbl" class="lbl">يساعدونه على <span class="mk"><span id="th-hl2" class="hl"></span>فعل الخير</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#th-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#th-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.3);
+    tl.fromTo("#th-sub", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.7);
+    tl.to("#th-num", { y: 12, duration: 3, ease: "sine.inOut" }, 0.9);
+    tl.fromTo("#th-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 3.4);
+    tl.fromTo("#th-tb", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.45, ease: "back.out(2)" }, 5.6);
+    tl.fromTo("#th-c", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 9.6);
+    tl.to("#th-l1", { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut", autoRound: false }, 11.0);
+    tl.fromTo("#th-f1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(2)" }, 11.2);
+    tl.to("#th-l2", { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut", autoRound: false }, 12.9);
+    tl.fromTo("#th-f2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 13.1);
+    tl.fromTo("#th-lbl", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 13.9);
+    tl.fromTo("#th-hl2", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 16.1);
+    tl.to(["#th-f1", "#th-f2"], { y: -14, duration: 2.6, ease: "sine.inOut" }, 16.4);
+
+    window.__timelines["thalith"] = tl;
+  </script>
+</template>

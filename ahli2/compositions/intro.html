@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .tag { top: 70px; right: 150px; padding: 12px 30px; font-size: 34px; }
+    .title { position: absolute; top: 230px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 130px; }
+    .title .hl { bottom: 24px; height: 52px; }
+    .sub { position: absolute; top: 450px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 46px; color: #1f5f4a; }
+    .st { position: absolute; top: 590px; width: 480px; margin-left: -240px; text-align: center; }
+    .st .dot { width: 120px; height: 120px; margin: 0 auto 14px; border-radius: 50%; background: #1f5f4a; border: 5px solid #1f1b16; color: #fff; font-family: "Reem Kufi"; font-weight: 700; font-size: 70px; line-height: 112px; box-shadow: 6px 8px 0 rgba(0,0,0,0.2); }
+    .st span { font-weight: 800; font-size: 44px; }
+
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-w" class="wrap clip" data-start="0" data-duration="10.3">
+
+      <div id="in-tag" class="stk tag">العضو الثاني</div>
+      <div id="in-title" class="title"><span class="mk"><span id="in-hl" class="hl"></span>البيئة الصالحة</span> والثبات</div>
+      <div id="in-sub" class="sub">مراحل مهمة في حياة الشباب</div>
+      <div id="in-s3" class="st" style="left:1240px"><div class="dot">٣</div><span>بناء بيئة صالحة</span></div>
+      <div id="in-s4" class="st" style="left:680px"><div class="dot">٤</div><span>الثبات والإيمان</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#in-tag", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 0.3);
+    tl.fromTo("#in-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.6);
+    tl.to("#in-title", { y: -12, duration: 2.8, ease: "sine.inOut" }, 1.3);
+    tl.fromTo("#in-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 4.1);
+    tl.fromTo("#in-sub", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.4);
+    tl.fromTo("#in-s3", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 8.0);
+    tl.fromTo("#in-s4", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(2)" }, 8.7);
+    tl.to("#in-sub", { y: -8, duration: 3, ease: "sine.inOut" }, 6.9);
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
