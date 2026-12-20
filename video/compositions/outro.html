@@ -25,7 +25,7 @@
     .salam { position: absolute; top: 640px; left: 0; right: 0; text-align: center; font-family: "Amiri"; font-weight: 700; font-size: 66px; color: #1f5f4a; }
   </style>
   <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
-    <div id="ou-conv" class="clip" data-start="0" data-duration="15">
+    <div id="ou-conv" class="clip" data-start="0" data-duration="24.9">
       <div id="ou-heart" class="heart">
         <svg viewBox="0 0 100 90"><path id="ou-bg" class="bg" d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" /><path id="ou-ol" class="ol" pathLength="100" d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" /></svg>
         <div id="ou-ht" class="heart-t">قلب سليم</div>
@@ -36,12 +36,12 @@
       <div id="ou-t4" class="tile" style="left:360px;top:470px"><b>صحبة صالحة</b><span>تسند عند الضعف</span></div>
       <div id="ou-res" class="res"><span class="mk"><span id="ou-hl" class="hl"></span>ثبات على الاستقامة</span> · دعوة تصل إلى القلوب</div>
     </div>
-    <div id="ou-poster-w" class="clip" data-start="15" data-duration="5.5">
+    <div id="ou-poster-w" class="clip" data-start="24.9" data-duration="6.5">
       <div id="ou-poster" class="poster">
         <div id="ou-q" class="q">واجبنا <em>السعي</em>،<br />أما الهداية فبيد الله</div>
       </div>
     </div>
-    <div id="ou-end" class="clip" data-start="20.5" data-duration="5.5">
+    <div id="ou-end" class="clip" data-start="31.4" data-duration="5.89">
       <div id="ou-thx" class="thanks">شكرًا لكم</div>
       <div id="ou-pass" class="pass">الكلمة للعضو الرابع <span class="arrow">←</span></div>
       <div id="ou-salam" class="salam">والسلام عليكم ورحمة الله وبركاته</div>
@@ -49,28 +49,29 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    [["#ou-t1", 0.4], ["#ou-t2", 1.6], ["#ou-t3", 2.8], ["#ou-t4", 4.0]].forEach(([t, s]) => {
+    [["#ou-t1", 2.8], ["#ou-t2", 5.9], ["#ou-t3", 8.2], ["#ou-t4", 11.9]].forEach(([t, s]) => {
       tl.fromTo(t, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, s);
     });
     tl.fromTo("#ou-bg", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
     tl.fromTo("#ou-ht", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
-    tl.to("#ou-ol", { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut", autoRound: false }, 5.4);
+    tl.to("#ou-ol", { strokeDashoffset: 0, duration: 1.4, ease: "power1.inOut", autoRound: false }, 13.2);
     // tiles converge into the heart
-    tl.to(["#ou-t1", "#ou-t2"], { x: -560, y: (i) => (i === 0 ? 200 : -100), scale: 0.3, opacity: 0, duration: 0.8, ease: "power2.in" }, 7.0);
-    tl.to(["#ou-t3", "#ou-t4"], { x: 560, y: (i) => (i === 0 ? 200 : -100), scale: 0.3, opacity: 0, duration: 0.8, ease: "power2.in" }, 7.0);
-    tl.to("#ou-bg", { opacity: 1, duration: 0.3 }, 7.7);
-    tl.fromTo("#ou-heart", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 7.8);
-    tl.to("#ou-ht", { opacity: 1, duration: 0.4 }, 8.0);
-    tl.fromTo("#ou-res", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.0);
-    tl.fromTo("#ou-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 10.6);
-    tl.fromTo("#ou-heart", { y: 0 }, { y: -20, duration: 6, ease: "none" }, 8.5);
-    tl.fromTo("#ou-poster", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 15.0);
-    tl.fromTo("#ou-q", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 15.3);
-    tl.fromTo("#ou-q", { y: 0 }, { y: -16, duration: 4.5, ease: "none" }, 16.0);
-    tl.fromTo("#ou-thx", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 20.6);
-    tl.fromTo("#ou-pass", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 21.6);
-    tl.fromTo("#ou-pass .arrow", { x: 0 }, { x: -30, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 22.1);
-    tl.fromTo("#ou-salam", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 23.0);
+    tl.to(["#ou-t1", "#ou-t2"], { x: -560, y: (i) => (i === 0 ? 200 : -100), scale: 0.3, opacity: 0, duration: 0.8, ease: "power2.in" }, 15.0);
+    tl.to(["#ou-t3", "#ou-t4"], { x: 560, y: (i) => (i === 0 ? 200 : -100), scale: 0.3, opacity: 0, duration: 0.8, ease: "power2.in" }, 15.0);
+    tl.to("#ou-bg", { opacity: 1, duration: 0.3 }, 15.7);
+    tl.fromTo("#ou-heart", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 15.8);
+    tl.to("#ou-ht", { opacity: 1, duration: 0.4 }, 16.0);
+    tl.fromTo("#ou-res", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 16.6);
+    tl.fromTo("#ou-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 17.7);
+    tl.fromTo("#ou-heart", { y: 0 }, { y: -24, duration: 8.4, ease: "none" }, 16.5);
+    tl.fromTo("#ou-poster", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 24.9);
+    tl.fromTo("#ou-q", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 25.1);
+    tl.fromTo("#ou-q", { y: 0 }, { y: -16, duration: 5.4, ease: "none" }, 25.9);
+    tl.fromTo("#ou-thx", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 31.45);
+    tl.fromTo("#ou-pass", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 32.6);
+    tl.fromTo("#ou-pass .arrow", { x: 0 }, { x: -30, duration: 0.6, yoyo: true, repeat: 3, ease: "sine.inOut" }, 33.1);
+    tl.fromTo("#ou-salam", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, 34.0);
+    tl.to("#ou-heart svg", { scale: 1.04, duration: 12, ease: "sine.inOut", transformOrigin: "50% 50%" }, 2);
     window.__timelines["outro"] = tl;
   </script>
 </template>
