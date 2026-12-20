@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .box { width: 560px; padding: 26px 0; font-family: "Reem Kufi"; font-size: 58px; }
+    .arrowsvg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .arr { fill: none; stroke: #c8553d; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .eff { position: absolute; top: 470px; width: 700px; height: 330px; padding: 30px 40px; }
+    .eff h4 { font-family: "Reem Kufi"; font-weight: 700; font-size: 54px; margin-bottom: 14px; }
+    .eff p { font-weight: 800; font-size: 40px; color: #1f5f4a; }
+    .eff svg { position: absolute; left: 40px; bottom: 30px; width: 200px; height: 120px; }
+    .brk { fill: none; stroke: #1f1b16; stroke-width: 10; stroke-linecap: round; }
+.ln { fill: none; stroke: #1f1b16; stroke-width: 5; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+
+  </style>
+  <div id="root" data-composition-id="athar" data-width="1920" data-height="1080">
+    <div id="athar-w" class="wrap clip" data-start="0" data-duration="14.8">
+
+      <svg class="arrowsvg" viewBox="0 0 1920 1080" data-layout-ignore><path id="at-arr" class="arr" pathLength="100" d="M1160 250 L780 250 M820 215 L770 250 L820 285" /></svg>
+      <div id="at-b1" class="stk box" style="left:1180px;top:180px">الحالة الداخلية</div>
+      <div id="at-b2" class="stk box" style="left:180px;top:180px;background:#1f5f4a;color:#fff">فعالية الدعوة</div>
+      <div id="at-e1" class="card eff" style="left:1000px">
+        <h4>أسلوب الكلام</h4><p>جامد أو دفاعي</p>
+        <svg viewBox="0 0 200 120"><path d="M100 10 L170 35 L160 90 L100 115 L40 90 L30 35 Z" fill="#c8553d" stroke="#1f1b16" stroke-width="6" /></svg>
+      </div>
+      <div id="at-e2" class="card eff" style="left:220px">
+        <h4>الاستمرارية</h4><p>تنقطع في النشر والعمل</p>
+        <svg viewBox="0 0 200 120"><line id="at-k1" class="ln" pathLength="100" x1="10" y1="60" x2="85" y2="60" style="stroke-width:10" /><line id="at-k2" class="ln" pathLength="100" x1="115" y1="60" x2="190" y2="60" style="stroke-width:10" /></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#at-b1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -1, duration: 0.45, ease: "back.out(2)" }, 0.3);
+    tl.to("#at-b1", { y: -16, duration: 3.2, ease: "sine.inOut" }, 0.8);
+    tl.to("#at-arr", { strokeDashoffset: 104, duration: 1.2, ease: "none", autoRound: false }, 2.0);
+    tl.to("#at-arr", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut", autoRound: false }, 3.8);
+    tl.fromTo("#at-b2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 1, duration: 0.45, ease: "back.out(2)" }, 4.5);
+    tl.fromTo("#at-e1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 7.1);
+    tl.fromTo("#at-e1", { rotation: 0 }, { rotation: -1, duration: 0.5 }, 7.1);
+    tl.to("#at-e1 svg", { y: -14, rotation: 6, duration: 3, ease: "sine.inOut" }, 7.7);
+    tl.fromTo("#at-e2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 10.8);
+    tl.to("#at-k1", { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut", autoRound: false }, 11.3);
+    tl.to("#at-k2", { strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut", autoRound: false }, 11.6);
+    tl.to("#at-e2", { y: -16, duration: 2.8, ease: "sine.inOut" }, 12.0);
+
+    window.__timelines["athar"] = tl;
+  </script>
+</template>

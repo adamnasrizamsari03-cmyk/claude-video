@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .t { position: absolute; top: 90px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 92px; }
+    .t .hl { bottom: 18px; height: 44px; }
+    .hrt { position: absolute; left: 230px; top: 360px; width: 330px; height: 300px; }
+    .hrt svg { width: 100%; height: 100%; }
+    .hrt-l { position: absolute; left: 160px; top: 690px; width: 470px; text-align: center; font-weight: 800; font-size: 44px; }
+    .plane { position: absolute; left: 1430px; top: 420px; width: 220px; height: 160px; }
+    .trail { fill: none; stroke: #1f1b16; stroke-width: 4; stroke-dasharray: 2 12; }
+
+  </style>
+  <div id="root" data-composition-id="risala" data-width="1920" data-height="1080">
+    <div id="risala-w" class="wrap clip" data-start="0" data-duration="11.8">
+
+      <div id="ri-t" class="t">الرسالة <span class="mk"><span id="ri-hl" class="hl"></span>تفقد أثرها</span></div>
+      <div id="ri-hrt" class="hrt"><svg viewBox="0 0 100 90"><path d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" fill="#fffaf0" stroke="#1f1b16" stroke-width="3" stroke-dasharray="6 5" /></svg></div>
+      <div id="ri-hl2w" class="hrt-l">قلوب المدعوين</div>
+      <svg id="ri-plane" class="plane" viewBox="0 0 220 160"><polygon points="0,80 220,10 150,150 110,100" fill="#fffaf0" stroke="#1f1b16" stroke-width="6" stroke-linejoin="round" /><line x1="110" y1="100" x2="220" y2="10" stroke="#1f1b16" stroke-width="5" /></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ri-t", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#ri-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 1.6);
+    tl.fromTo("#ri-hrt", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+    tl.fromTo("#ri-hl2w", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+    tl.fromTo("#ri-plane", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4 }, 2.2);
+    tl.to("#ri-plane", { x: -620, y: -60, rotation: -6, duration: 2.2, ease: "power1.out" }, 2.7);
+    tl.to("#ri-plane", { x: -700, y: 220, rotation: -60, opacity: 0.35, duration: 1.4, ease: "power2.in" }, 4.9);
+    tl.fromTo("#ri-hrt", { scale: 1 }, { scale: 0.92, duration: 0.6, ease: "power2.out" }, 6.4);
+    tl.to("#ri-hrt", { y: -18, rotation: 2, duration: 4.8, ease: "sine.inOut" }, 7.0);
+    tl.to("#ri-plane", { y: 190, x: -680, opacity: 0.25, duration: 4.8, ease: "sine.inOut" }, 7.0);
+
+    window.__timelines["risala"] = tl;
+  </script>
+</template>

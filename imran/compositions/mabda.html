@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .stamp { position: absolute; top: 160px; left: 960px; width: 1100px; margin-left: -550px; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 96px; color: #c8553d; border: 10px solid #c8553d; border-radius: 26px; padding: 6px 0 22px; }
+    .stamp-s { position: absolute; top: 400px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 54px; }
+    .book { position: absolute; top: 540px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 50px; color: #1f5f4a; }
+    .poster { position: absolute; inset: 0; background: #1f5f4a; }
+    .poster .q { position: absolute; top: 250px; left: 160px; right: 160px; text-align: center; font-family: "Amiri"; font-weight: 700; font-size: 112px; line-height: 1.55; color: #fffaf0; }
+    .poster .q em { font-style: normal; color: #ffd43b; }
+
+  </style>
+  <div id="root" data-composition-id="mabda" data-width="1920" data-height="1080">
+    <div id="mabda-w" class="wrap clip" data-start="0" data-duration="13.3">
+
+      <div id="mb-stamp" class="stamp">لا يمكن الاستهانة</div>
+      <div id="mb-s" class="stamp-s">بالمشاكل الداخلية</div>
+      <div id="mb-book" class="book">مبادئ الدعوة وعِبَرها</div>
+      <div id="mb-poster" class="poster"><div id="mb-q" class="q">قوة الإبلاغ تبدأ<br />من <em>صفاء الباطن</em></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mb-stamp", { opacity: 0, scale: 2, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "power4.in" }, 0.3);
+    tl.fromTo("#mb-s", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.9);
+    tl.to("#mb-stamp", { rotation: 1, scale: 1.04, duration: 7.4, ease: "sine.inOut" }, 1.4);
+    tl.fromTo("#mb-book", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.0);
+    tl.to("#mb-book", { y: -16, duration: 3.3, ease: "sine.inOut" }, 5.6);
+    tl.to(["#mb-stamp", "#mb-s", "#mb-book"], { opacity: 0, duration: 0.3 }, 8.9);
+    tl.fromTo("#mb-poster", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 8.9);
+    tl.fromTo("#mb-q", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, ease: "power3.out" }, 9.1);
+    tl.to("#mb-q", { y: -14, duration: 3.4, ease: "none" }, 9.8);
+
+    window.__timelines["mabda"] = tl;
+  </script>
+</template>

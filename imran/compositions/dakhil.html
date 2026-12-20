@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .heart { position: absolute; left: 700px; top: 290px; width: 520px; height: 470px; transform-origin: 50% 100%; }
+    .heart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .heart-t { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 60px; line-height: 1.2; color: #fff; }
+    .who { position: absolute; top: 790px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 48px; }
+    .who .hl { bottom: 8px; height: 30px; }
+    .weight { position: absolute; left: 790px; top: 80px; width: 340px; height: 200px; background: #3b3a36; border: 5px solid #1f1b16; border-radius: 30px 30px 14px 14px; color: #ffd43b; font-family: "Reem Kufi"; font-weight: 700; font-size: 62px; line-height: 190px; text-align: center; box-shadow: 10px 12px 0 rgba(0,0,0,0.2); }
+    .three { position: absolute; top: 330px; width: 300px; margin-left: -150px; text-align: center; }
+    .three b { display: block; width: 220px; height: 220px; margin: 0 auto; border-radius: 50%; background: #1f5f4a; border: 6px solid #1f1b16; color: #fff; font-family: "Reem Kufi"; font-weight: 700; font-size: 130px; line-height: 200px; box-shadow: 8px 10px 0 rgba(0,0,0,0.2); }
+    .three span { display: block; margin-top: 18px; font-weight: 800; font-size: 40px; }
+    .q3 { position: absolute; top: 120px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 80px; }
+
+  </style>
+  <div id="root" data-composition-id="dakhil" data-width="1920" data-height="1080">
+    <div id="dakhil-w" class="wrap clip" data-start="0" data-duration="13.2">
+
+      <div id="dk-a" data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="dk-heart" class="heart">
+          <svg viewBox="0 0 100 90"><path d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" fill="#c8553d" stroke="#1f1b16" stroke-width="2.5" /><path d="M50 18 L44 34 L55 46 L46 62 L52 80" fill="none" stroke="#1f1b16" stroke-width="2" /></svg>
+          <div class="heart-t">المشاكل<br />الداخلية</div>
+        </div>
+        <div id="dk-who" class="who">لدى <span class="mk"><span id="dk-hl" class="hl"></span>الدعاة والشباب</span> اليوم</div>
+        <div id="dk-weight" class="weight">ثقيل جدًا</div>
+      </div>
+      <div id="dk-b">
+        <div id="dk-q3" class="q3">ثلاث قضايا رئيسية</div>
+        <div id="dk-1" class="three" style="left:1460px"><b>١</b><span>الضغط</span></div>
+        <div id="dk-2" class="three" style="left:960px"><b>٢</b><span>ضعف الثقة</span></div>
+        <div id="dk-3" class="three" style="left:460px"><b>٣</b><span>اضطراب النفس</span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dk-heart", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 1.9);
+    tl.fromTo("#dk-who", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.9);
+    tl.fromTo("#dk-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 4.4);
+    tl.fromTo("#dk-weight", { opacity: 0, y: -400 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.in" }, 6.9);
+    tl.fromTo("#dk-heart", { scaleY: 1 }, { scaleY: 0.9, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, 7.35);
+    tl.to("#dk-a", { opacity: 0, duration: 0.4 }, 10.9);
+    tl.fromTo("#dk-q3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 11.1);
+    tl.fromTo("#dk-1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 11.4);
+    tl.fromTo("#dk-2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 11.7);
+    tl.fromTo("#dk-3", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 12.0);
+
+    window.__timelines["dakhil"] = tl;
+  </script>
+</template>

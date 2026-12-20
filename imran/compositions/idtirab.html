@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .headsil { position: absolute; left: 260px; top: 300px; width: 560px; height: 560px; }
+    .headsil svg { width: 100%; height: 100%; overflow: visible; }
+    .scrib { fill: none; stroke: #c8553d; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 100 120; stroke-dashoffset: 110; }
+    .sym { width: 620px; padding: 22px 0; font-size: 46px; }
+
+  </style>
+  <div id="root" data-composition-id="idtirab" data-width="1920" data-height="1080">
+    <div id="idtirab-w" class="wrap clip" data-start="0" data-duration="9.8">
+
+      <div id="id-num" class="ch-num">٣</div>
+      <div id="id-title" class="ch-title"><span class="mk"><span id="id-hl" class="hl"></span>اضطراب</span> العاطفة والنفس</div>
+      <div id="id-head" class="headsil">
+        <svg viewBox="0 0 280 280"><path d="M150 20 C220 20 262 70 258 130 C256 160 242 178 238 196 L250 236 L216 238 L212 270 L120 270 L118 236 C60 226 26 186 26 128 C26 66 80 20 150 20 Z" fill="#fffaf0" stroke="#1f1b16" stroke-width="6" />
+          <path id="id-scrib" class="scrib" pathLength="100" d="M90 120 C120 60 200 70 190 120 C180 170 100 160 110 110 C120 70 220 100 200 150 C180 200 90 190 80 140 C70 90 160 60 210 100 C240 130 190 190 140 180 C90 170 110 90 170 110 C210 125 180 170 140 150" /></svg>
+      </div>
+      <div id="id-s1" class="stk sym" style="left:1060px;top:330px">كثرة التفكير</div>
+      <div id="id-s2" class="stk sym" style="left:1060px;top:500px">فقدان التركيز</div>
+      <div id="id-s3" class="stk sym" style="left:1060px;top:670px">الصراع الداخلي</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#id-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#id-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#id-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 1.2);
+    tl.fromTo("#id-head", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.6);
+    tl.fromTo("#id-s1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 3.9);
+    tl.to("#id-scrib", { strokeDashoffset: 0, duration: 4.5, ease: "power2.inOut", autoRound: false }, 4.0);
+    tl.fromTo("#id-s2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 1.5, duration: 0.45, ease: "back.out(2)" }, 5.5);
+    tl.fromTo("#id-s3", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.45, ease: "back.out(2)" }, 7.6);
+
+    window.__timelines["idtirab"] = tl;
+  </script>
+</template>

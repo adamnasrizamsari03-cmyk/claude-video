@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .heart { position: absolute; left: 760px; top: 140px; width: 400px; height: 360px; }
+    .heart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .heart-t { position: absolute; left: 0; right: 0; top: 95px; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 54px; line-height: 1.25; color: #fff; }
+    .calm { position: absolute; top: 520px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 46px; }
+    .q { position: absolute; top: 610px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 42px; color: #1f5f4a; }
+    .w { width: 400px; padding: 18px 0; font-family: "Reem Kufi"; font-size: 64px; top: 680px; }
+
+  </style>
+  <div id="root" data-composition-id="qalb" data-width="1920" data-height="1080">
+    <div id="qalb-w" class="wrap clip" data-start="0" data-duration="10.3">
+
+      <div id="qa-heart" class="heart"><svg viewBox="0 0 100 90"><path d="M50 86 C20 64 2 46 2 26 C2 12 13 2 26 2 C37 2 45 9 50 18 C55 9 63 2 74 2 C87 2 98 12 98 26 C98 46 80 64 50 86 Z" fill="#1f5f4a" stroke="#1f1b16" stroke-width="2.5" /></svg><div class="heart-t">قلب<br />مطمئن</div></div>
+      <div id="qa-calm" class="calm">ونفس مستقرة</div>
+      <div id="qa-q" class="q">فتكون دعوتنا أكثر:</div>
+      <div id="qa-w1" class="stk w" style="left:1300px">حكمة</div>
+      <div id="qa-w2" class="stk w" style="left:760px">إقناعًا</div>
+      <div id="qa-w3" class="stk w" style="left:220px">ثباتًا</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#qa-heart", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 0.4);
+    tl.to("#qa-heart svg", { scale: 1.05, duration: 0.8, yoyo: true, repeat: 5, ease: "sine.inOut", transformOrigin: "50% 50%" }, 1.2);
+    tl.fromTo("#qa-calm", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.5);
+    tl.fromTo("#qa-q", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.3);
+    tl.fromTo("#qa-w1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 6.6);
+    tl.fromTo("#qa-w2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 1, duration: 0.45, ease: "back.out(2)" }, 7.5);
+    tl.fromTo("#qa-w3", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -1, duration: 0.45, ease: "back.out(2)" }, 8.6);
+
+    window.__timelines["qalb"] = tl;
+  </script>
+</template>

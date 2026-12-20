@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .spot { position: absolute; left: 380px; top: 0; width: 640px; height: 860px; }
+    .spot svg { width: 100%; height: 100%; }
+    .mic { position: absolute; left: 640px; top: 430px; width: 120px; height: 380px; }
+    .heads { position: absolute; left: 300px; top: 760px; width: 800px; height: 120px; }
+    .head { position: absolute; bottom: 0; width: 90px; height: 90px; border-radius: 50%; background: #1f1b16; }
+    .reason { width: 640px; padding: 22px 0; font-size: 48px; }
+    .bang { position: absolute; left: 1060px; top: 520px; font-family: "Reem Kufi"; font-weight: 700; font-size: 150px; color: #c8553d; }
+
+  </style>
+  <div id="root" data-composition-id="thiqa" data-width="1920" data-height="1080">
+    <div id="thiqa-w" class="wrap clip" data-start="0" data-duration="9.2">
+
+      <div id="th-num" class="ch-num">٢</div>
+      <div id="th-title" class="ch-title"><span class="mk"><span id="th-hl" class="hl"></span>ضعف الثقة</span> بالنفس</div>
+      <div id="th-spot" class="spot" data-layout-ignore><svg viewBox="0 0 640 860"><polygon points="270,0 370,0 600,860 40,860" fill="#ffd43b" opacity="0.35" /></svg></div>
+      <svg id="th-mic" class="mic" viewBox="0 0 120 380"><rect x="35" y="0" width="50" height="90" rx="25" fill="#1f1b16" /><line x1="60" y1="90" x2="60" y2="360" stroke="#1f1b16" stroke-width="10" /><line x1="15" y1="370" x2="105" y2="370" stroke="#1f1b16" stroke-width="12" stroke-linecap="round" /></svg>
+      <div id="th-heads" class="heads">
+        <div class="head" style="left:0"></div><div class="head" style="left:120px"></div><div class="head" style="left:240px"></div><div class="head" style="left:360px"></div><div class="head" style="left:480px"></div><div class="head" style="left:600px"></div><div class="head" style="left:710px"></div>
+      </div>
+      <div id="th-r1" class="stk reason" style="left:1180px;top:390px">قلة العلم</div>
+      <div id="th-r2" class="stk reason" style="left:1180px;top:580px">الخوف من الخطأ<br />أمام الجمهور</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#th-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.2);
+    tl.fromTo("#th-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#th-hl", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, 1.2);
+    tl.fromTo("#th-spot", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.6);
+    tl.fromTo("#th-mic", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8);
+    tl.fromTo("#th-r1", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(2)" }, 4.2);
+    tl.fromTo("#th-heads", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 6.6);
+    tl.fromTo("#th-r2", { opacity: 0, scale: 0.5, rotation: 0 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(2)" }, 6.4);
+
+    window.__timelines["thiqa"] = tl;
+  </script>
+</template>

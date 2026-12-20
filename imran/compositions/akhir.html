@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face { font-family: "Reem Kufi"; font-weight: 700; src: url("assets/fonts/reem-kufi-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Amiri"; font-weight: 700; src: url("assets/fonts/amiri-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 700; src: url("assets/fonts/cairo-arabic-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cairo"; font-weight: 800; src: url("assets/fonts/cairo-arabic-800-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; direction: rtl; color: #1f1b16; font-family: "Cairo"; }
+    .wrap { position: absolute; inset: 0; }
+    .mk { position: relative; display: inline-block; isolation: isolate; }
+    .hl { position: absolute; left: -14px; right: -14px; bottom: 14px; height: 40px; background: #ffd43b; z-index: -1; border-radius: 6px; transform-origin: right center; }
+    .card { position: absolute; background: #fffaf0; border: 4px solid #1f1b16; box-shadow: 12px 14px 0 rgba(0,0,0,0.18); }
+    .stk { position: absolute; background: #fff; border: 4px solid #1f1b16; box-shadow: 8px 10px 0 rgba(0,0,0,0.18); font-weight: 800; text-align: center; }
+    .ch-num { position: absolute; top: 50px; right: 130px; font-family: "Reem Kufi"; font-weight: 700; font-size: 200px; line-height: 1; color: #1f5f4a; }
+    .ch-title { position: absolute; top: 90px; right: 330px; font-family: "Reem Kufi"; font-weight: 700; font-size: 84px; line-height: 1.2; }
+    .ch-sub { position: absolute; top: 205px; right: 336px; font-weight: 700; font-size: 34px; color: #1f5f4a; }
+
+    .salam { position: absolute; top: 210px; left: 0; right: 0; text-align: center; font-family: "Amiri"; font-weight: 700; font-size: 74px; color: #1f5f4a; }
+    .thanks { position: absolute; top: 360px; left: 0; right: 0; text-align: center; font-family: "Reem Kufi"; font-weight: 700; font-size: 170px; }
+    .pass { position: absolute; top: 650px; left: 0; right: 0; text-align: center; font-weight: 800; font-size: 54px; }
+    .pass .arrow { display: inline-block; margin-right: 22px; color: #c8553d; }
+
+  </style>
+  <div id="root" data-composition-id="akhir" data-width="1920" data-height="1080">
+    <div id="akhir-w" class="wrap clip" data-start="0" data-duration="5.3">
+
+      <div id="ak-salam" class="salam">والسلام عليكم ورحمة الله وبركاته</div>
+      <div id="ak-thx" class="thanks">شكرًا لكم</div>
+      <div id="ak-pass" class="pass">الكلمة للعضو الثالث <span id="ak-arrow" class="arrow">←</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ak-salam", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
+    tl.fromTo("#ak-thx", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.9);
+    tl.fromTo("#ak-pass", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.15);
+    tl.fromTo("#ak-arrow", { x: 0 }, { x: -24, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.1);
+
+    window.__timelines["akhir"] = tl;
+  </script>
+</template>
