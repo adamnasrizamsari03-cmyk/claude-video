@@ -1,0 +1,6 @@
+node_modules/
+.hyperframes/
+renders/
+snapshots/
+assets/talk.mp4
+__pycache__/
