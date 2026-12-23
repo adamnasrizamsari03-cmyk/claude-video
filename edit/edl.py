@@ -23,12 +23,13 @@ def snap(t,side):
     """move edge to the quietest point within +-0.12s"""
     k=int(t*100);lo=max(0,k-(3 if side else 12));hi=min(len(db),k+(22 if side else 5));x=db[lo:hi]+np.abs(np.arange(lo,hi)-k-(6 if side else 0))*.3
     return (lo+int(x.argmin()))/100
+OE={'JANGAN':120.48}
 OV={'HOOK':100.94,'SPINE':63.57,'FRESH':50.24}
 def build(names=None):
     out=[]
     for n,i,j in P:
         if names and n not in names: continue
-        s=OV.get(n) or snap(W[i]["s"],0);e=snap(W[j]["e"],1);cur=s
+        s=OV.get(n) or snap(W[i]["s"],0);e=OE.get(n) or snap(W[j]["e"],1);cur=s
         for x,y in runs(.20):
             if y<=s+.02 or x>=e-.02: continue
             x1=max(x,s);y1=min(y,e)

@@ -6,6 +6,8 @@ def ld(f):
     return np.frombuffer(b,np.float32).reshape(-1,2).copy()
 subprocess.run(["ffmpeg","-v","error","-y","-i","voice_full.wav","-af","equalizer=f=220:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=140:makeup=2,loudnorm=I=-15:TP=-2:LRA=7","-ar",str(SR),"vp.wav"],check=True)
 v=ld("vp.wav");v=np.pad(v,((0,max(0,N-len(v))),(0,0)))[:N]
+for a_,b_ in((47.80,48.19),(53.70,54.09)):  # leftover 'okay' / repeated 'the spine'
+    i,j=int(a_*SR),int(b_*SR);r=np.linspace(1,0,720)[:,None];v[i-720:i]*=r;v[i:j]=0;v[j:j+720]*=r[::-1]
 fx=np.zeros((N,2),np.float32);cache={}
 def put(n,at,db,cut=None,peak=True):
     """place so the loudest transient lands on `at` (peak=True)"""

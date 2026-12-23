@@ -11,7 +11,9 @@ for q_,(n,s,e) in enumerate(B):
     x=np.pad(x,(0,k*SR//30-len(x)));m=int(.012*SR);r=np.linspace(0,1,m);x[:m]*=r;x[-m:]*=r[::-1]
     out.append(x);S.append(dict(n=n,fs=fs,k=k,f0=f,s=fs/60,e=fs/60+k/30));f+=k
     tail=14 if n=='HOOK' else (84 if full else 20) if q_==len(B)-1 else 0
-    if tail: S[-1]['k']+=tail;f+=tail;out.append(np.zeros(tail*SR//30,np.float32))
+    if tail: S[-1]['k']+=tail;f+=tail;z_=np.zeros(tail*SR//30,np.float32);out.append(z_)
+    if tail==84:  # let the final word ring out to the end of the source
+        i_=fs*SR//60+k*SR//30;y_=a[i_:i_+int(.31*SR)].copy();y_[-1200:]*=np.linspace(1,0,1200);z_[:len(y_)]=y_;out[-2][-m:]=a[i_-m:i_]
 def mp(t,names):
     for g in S:
         if g["n"] in names and t<g["e"]: return (g["f0"]+max(0,(t-g["s"])*30))/30
