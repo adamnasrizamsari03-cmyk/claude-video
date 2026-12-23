@@ -3,7 +3,7 @@ function init(D){
  const W={};D.words.forEach(w=>W[w.i]=w);const T=i=>W[i].s,E=i=>W[i].e;DUR=D.frames/30;
  const B=document.getElementById('back'),F=document.getElementById('front');tl=gsap.timeline({paused:true});
  let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const sc=(p,h,a,b,out=.18)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=h;p.append(e);tl.set(e,{opacity:1},Math.max(0,a));tl.to(e,{opacity:0,duration:out,ease:'power2.in'},b-out);tl.set(e,{opacity:0},b);return q=>e.querySelector(q)};
+ const sc=(p,h,a,b,out=.18)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=h;p.append(e);if(a<=0)e.style.opacity=1;else tl.set(e,{opacity:1},a);tl.to(e,{opacity:0,duration:out,ease:'power2.in'},b-out);tl.set(e,{opacity:0},b);return q=>e.querySelector(q)};
  const slam=(e,t,o={})=>{tl.fromTo(e,{scale:o.from||1.55,opacity:0,filter:'blur(22px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:o.d||.26,ease:'expo.out',immediateRender:true},t);tl.to(e,{scale:1.05,duration:o.hold||1.6,ease:'sine.out'},t+(o.d||.26))};
  const rise=(e,t,y=60,d=.4)=>tl.fromTo(e,{y,opacity:0},{y:0,opacity:1,duration:d,ease:'expo.out',immediateRender:true},t);
  // embers: always there, denser in the oven beat
