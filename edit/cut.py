@@ -10,7 +10,7 @@ for q_,(n,s,e) in enumerate(B):
     fs=round(s*60);k=max(1,round((e-s)*30));x=a[fs*SR//60:fs*SR//60+k*SR//30].copy()
     x=np.pad(x,(0,k*SR//30-len(x)));m=int(.012*SR);r=np.linspace(0,1,m);x[:m]*=r;x[-m:]*=r[::-1]
     out.append(x);S.append(dict(n=n,fs=fs,k=k,f0=f,s=fs/60,e=fs/60+k/30));f+=k
-    tail=14 if n=='HOOK' else 20 if q_==len(B)-1 else 0
+    tail=14 if n=='HOOK' else (84 if full else 20) if q_==len(B)-1 else 0
     if tail: S[-1]['k']+=tail;f+=tail;out.append(np.zeros(tail*SR//30,np.float32))
 def mp(t,names):
     for g in S:

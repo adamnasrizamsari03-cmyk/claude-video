@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),fs=require('fs');
-(async()=>{const [,,k,n,list]=process.argv;const D=JSON.parse(fs.readFileSync(__dirname+'/../tl_pv.json'));fs.mkdirSync(__dirname+'/f',{recursive:true});
+(async()=>{const [,,k,n,list]=process.argv;const D=JSON.parse(fs.readFileSync(__dirname+'/../tl_full.json'));D.brand=JSON.parse(fs.readFileSync(__dirname+'/brand.json'));fs.mkdirSync(__dirname+'/f',{recursive:true});
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.error(e);process.exit(1)});
 await p.goto('file://'+__dirname+'/index.html');await p.evaluate(D=>init(D),D);
 const cdp=await p.context().newCDPSession(p);await cdp.send('Emulation.setDefaultBackgroundColorOverride',{color:{r:0,g:0,b:0,a:0}});

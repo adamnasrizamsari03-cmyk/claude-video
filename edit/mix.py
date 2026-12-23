@@ -1,10 +1,10 @@
 import json,subprocess,numpy as np,wave,os
 SR=48000;X=os.path.expanduser("~/.claude/plugins/marketplaces/hyperframes/skills/media-use/audio/assets/sfx/")
-D=json.load(open("tl_pv.json"));N=D["frames"]*SR//30;t={w["i"]:w["s"] for w in D["words"]}
+D=json.load(open("tl_full.json"));N=D["frames"]*SR//30;t={w["i"]:w["s"] for w in D["words"]}
 def ld(f):
     b=subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
     return np.frombuffer(b,np.float32).reshape(-1,2).copy()
-subprocess.run(["ffmpeg","-v","error","-y","-i","voice_pv.wav","-af","equalizer=f=220:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=140:makeup=2,loudnorm=I=-15:TP=-2:LRA=7","-ar",str(SR),"vp.wav"],check=True)
+subprocess.run(["ffmpeg","-v","error","-y","-i","voice_full.wav","-af","equalizer=f=220:t=q:w=1:g=-2.5,equalizer=f=3200:t=q:w=1:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=140:makeup=2,loudnorm=I=-15:TP=-2:LRA=7","-ar",str(SR),"vp.wav"],check=True)
 v=ld("vp.wav");v=np.pad(v,((0,max(0,N-len(v))),(0,0)))[:N]
 fx=np.zeros((N,2),np.float32);cache={}
 def put(n,at,db,cut=None,peak=True):
@@ -21,7 +21,12 @@ EV=[("whoosh-short",t[255],-17),("riser",t[262]-.05,-17,(1.6,.05)),("impact-bass
 *[("pop",t[i],-15) for i in(39,45,50,55,60,65)],("chime",t[66]+.1,-22),("whoosh",t[68],-16),
 ("impact-bass-2",t[77],-17),("impact-bass-2",t[78],-16),("error",t[89],-24,(.3,.5)),("whoosh-short",t[90],-15),("impact-bass-1",t[94],-10),
 ("whoosh",t[100],-17),("typing",t[101],-24,(.1,.9)),("whoosh-short",t[125],-16),("sparkle",t[129],-23),("riser",t[134]-.05,-19,(1.1,.05)),("impact-bass-1",t[134],-9),
-("whoosh-short",t[139],-16),("impact-bass-1",t[144],-9)]
+("whoosh-short",t[139],-16),("impact-bass-1",t[144],-9),
+("whoosh",t[154],-16),("impact-bass-1",t[166],-11),("whoosh-cinematic",t[182]+.3,-17,(.6,.9)),("ping",t[194],-22),("impact-bass-2",t[200],-13),("sparkle",t[203],-24),
+("whoosh-short",t[211],-16),("impact-bass-1",t[212],-9),("pop",t[222],-15),("pop",t[224],-15),("whoosh",t[228],-17),("impact-bass-1",t[266],-10),
+("notification",t[271],-22),("pop",t[278],-15),*[("click",t[i],-18) for i in(288,290,291,293)],("whoosh-short",t[295],-16),("impact-bass-2",t[296],-12),("chime",t[304],-24),
+("whoosh",t[326],-17),("impact-bass-2",t[331],-13),("whoosh-short",t[335],-15),("whoosh-short",t[337],-15),("pop",t[342],-15),("pop",t[348],-15),
+("whoosh-short",t[400],-16),("impact-bass-1",t[401],-10),("riser",t[407]+.75,-19,(1.0,.05)),("impact-bass-1",t[407]+.8,-9),("sparkle",t[407]+1.3,-22)]
 for e in EV: put(*e)
 # quiet noir bed: D-minor drone + heartbeat, synthesised (no licensing)
 T=np.arange(N)/SR;bed=np.zeros(N)
